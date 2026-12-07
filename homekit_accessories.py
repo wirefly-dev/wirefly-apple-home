@@ -18,9 +18,9 @@ from pyhap.const import (
     CATEGORY_WINDOW_COVERING,
 )
 from pyhap.loader import get_loader
-from bluenode.node import Field
+from wirefly.node import Field
 
-from bluenode_apple_home.accessory import AccessoryNode, as_bool, as_choice, as_number, friendly
+from wirefly_apple_home.accessory import AccessoryNode, as_bool, as_choice, as_number, friendly
 
 COMMON = """
 ### Configuration

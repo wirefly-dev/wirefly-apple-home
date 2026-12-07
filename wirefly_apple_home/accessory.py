@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, ClassVar
 
-from bluenode.node import Field, Msg, Node, SendFn
+from wirefly.node import Field, Msg, Node, SendFn
 from pyhap.accessory import Accessory
 from pyhap.accessory_driver import AccessoryDriver
 from pyhap.characteristic import HAP_FORMAT_BOOL, HAP_FORMAT_NUMERICS, HAP_FORMAT_STRING
@@ -77,7 +77,7 @@ class AccessoryNode(Node):
     hap_category: ClassVar[int] = CATEGORY_OTHER
 
     class Config(Node.Config):
-        manufacturer: str = Field(default="BlueNode", title="Manufacturer", max_length=64)
+        manufacturer: str = Field(default="Wirefly", title="Manufacturer", max_length=64)
         model: str = Field(default="", title="Model", max_length=64)
         battery: bool = Field(default=False, title="Battery")
 

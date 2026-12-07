@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from bluenode_apple_home.hap import BridgeHost
+from wirefly_apple_home.hap import BridgeHost
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ async def host(tmp_path):
 import asyncio  # noqa: E402
 import socket  # noqa: E402
 
-from bluenode.testing import NodeHarness  # noqa: E402
+from wirefly.testing import NodeHarness  # noqa: E402
 
 
 def free_port() -> int:

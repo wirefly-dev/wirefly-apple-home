@@ -9,8 +9,8 @@ import socket
 import pytest
 
 import homekit_bridge
-from bluenode.fields import validate_config
-from bluenode.testing import NodeHarness
+from wirefly.fields import validate_config
+from wirefly.testing import NodeHarness
 from homekit_bridge import HomeKitBridge
 
 
@@ -63,5 +63,5 @@ def test_bad_config(field, value) -> None:
 
 
 def test_name_is_the_bridge_name() -> None:
-    assert homekit_bridge.bridge_name("") == "BlueNode"
+    assert homekit_bridge.bridge_name("") == "Wirefly"
     assert homekit_bridge.bridge_name("Maison") == "Maison"

@@ -1,4 +1,4 @@
-"""A HomeKit bridge run by HAP-python on BlueNode's event loop.
+"""A HomeKit bridge run by HAP-python on Wirefly's event loop.
 
 What the Home app must find again after every restart is kept in the node's data folder:
 - `<key>.state` — HAP-python's own state (the bridge's keys, the paired iPhones…);
@@ -29,7 +29,7 @@ from pyhap import util
 from pyhap.accessory import Accessory, Bridge
 from pyhap.accessory_driver import AccessoryDriver
 
-log = logging.getLogger("bluenode.homekit")
+log = logging.getLogger("wirefly.homekit")
 
 PINCODE_RE = re.compile(r"^\d{3}-\d{2}-\d{3}$")
 StatusFn = Callable[[str, str], None]  # (color, text)
@@ -156,7 +156,7 @@ class BridgeHost:
         with contextlib.suppress(TimeoutError):
             await asyncio.wait_for(self._ready.wait(), self.settle)
         assert self.driver is not None
-        # accessories of last time that did not come back are gone (removed while BlueNode was stopped)
+        # accessories of last time that did not come back are gone (removed while Wirefly was stopped)
         gone = [node_id for node_id in self.aids if node_id not in self._attached]
         for node_id in gone:
             del self.aids[node_id]

@@ -11,7 +11,7 @@ import stat
 import pytest
 from pyhap.accessory import Accessory
 
-from bluenode_apple_home.hap import BridgeHost
+from wirefly_apple_home.hap import BridgeHost
 
 
 def switch(name: str = "Switch"):

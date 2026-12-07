@@ -1,20 +1,20 @@
-# BlueNode — Apple Home
+# Wirefly — Apple Home
 
-HomeKit nodes for BlueNode: BlueNode becomes a bridge in the **Home** app, and each
+HomeKit nodes for Wirefly: Wirefly becomes a bridge in the **Home** app, and each
 accessory node is an accessory you can see, control with Siri and use in Home automations. Your home hub
 (Apple TV, HomePod or iPad) keeps it reachable when you are away.
 
 ## Install
 
-In BlueNode: **Manage palette** › **Install** › *From git*, give this repository's address,
-`https://github.com/XNinety9/bluenode-apple-home` (a path to a local clone works too), check the preview (the code, and the Python
+In Wirefly: **Manage palette** › **Install** › *From git*, give this repository's address,
+`https://github.com/wirefly-dev/wirefly-apple-home` (a path to a local clone works too), check the preview (the code, and the Python
 packages it installs: HAP-python and what it needs), then **Install**. The nodes appear in the palette's
 **Home** category.
 
 The Home app finds the bridge through mDNS on your local network:
-- BlueNode and the iPhone must be on the **same network** (same Wi-Fi / VLAN, multicast allowed);
-- in Docker, run BlueNode on the **host network**:
-  `docker compose -f docker-compose.yml -f docker-compose.apple-home.yml up` (from BlueNode's folder).
+- Wirefly and the iPhone must be on the **same network** (same Wi-Fi / VLAN, multicast allowed);
+- in Docker, run Wirefly on the **host network**:
+  `docker compose -f docker-compose.yml -f docker-compose.apple-home.yml up` (from Wirefly's folder).
 
 ## Pair
 
@@ -60,7 +60,7 @@ temperature sensor with a battery, a button with three presses, a door contact, 
 dimmable light, a blind / a lock / a garage door that answer what Home asks after a delay, a thermostat,
 a fan and an air purifier (generic node). What Home asks shows in the **From Home** Debug node.
 
-After installing the pack, copy the file into the project's `flows/` folder and restart BlueNode:
+After installing the pack, copy the file into the project's `flows/` folder and restart Wirefly:
 
 ```bash
 cp examples/apple-home.yaml <project>/flows/
@@ -74,15 +74,15 @@ Then pair the bridge (see above) and play with the inject buttons and the Home a
   letting TCP 51826 and mDNS (UDP 5353) in?
 - **Status `port 51826 in use`**: another bridge (or another program) uses it: change the port.
 - **Start again from scratch**: remove the bridge in the Home app, delete `homekit/<bridge node id>.*` in the
-  project, restart BlueNode and pair again.
+  project, restart Wirefly and pair again.
 
 ## Development
 
 ```bash
-uv sync                 # BlueNode (../BlueNode/backend, editable), HAP-python, pytest
-uv run pytest           # BLUENODE_OFFLINE=1 skips the install-as-a-pack test (it needs PyPI)
+uv sync                 # Wirefly (../wirefly/backend, editable), HAP-python, pytest
+uv run pytest           # WIREFLY_OFFLINE=1 skips the install-as-a-pack test (it needs PyPI)
 ```
 
-The pack is what BlueNode reads from the repository: `requirements.txt`, the package `bluenode_apple_home/`
+The pack is what Wirefly reads from the repository: `requirements.txt`, the package `wirefly_apple_home/`
 (HAP glue, no node) and the node files at the root (`homekit_bridge.py`, `homekit_accessories.py`).
 `pyproject.toml` and `tests/` are for development only.

@@ -7,7 +7,7 @@ import asyncio
 import pytest
 
 import homekit_accessories as hk
-from bluenode.testing import NodeHarness
+from wirefly.testing import NodeHarness
 
 from conftest import char
 

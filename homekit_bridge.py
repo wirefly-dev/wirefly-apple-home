@@ -1,20 +1,20 @@
-"""HomeKit bridge: BlueNode in the Home app (Apple TV, HomePod or iPad as the home hub)."""
+"""HomeKit bridge: Wirefly in the Home app (Apple TV, HomePod or iPad as the home hub)."""
 
 from __future__ import annotations
 
 from typing import ClassVar
 
-from bluenode.node import Field, Server
+from wirefly.node import Field, Server
 
-from bluenode_apple_home.hap import BridgeHost
+from wirefly_apple_home.hap import BridgeHost
 
 
 def bridge_name(name: str) -> str:
-    return name.strip() or "BlueNode"
+    return name.strip() or "Wirefly"
 
 
 class HomeKitBridge(Server):
-    """Shows BlueNode in the Home app as a bridge, with the accessories wired to it.
+    """Shows Wirefly in the Home app as a bridge, with the accessories wired to it.
 
     Wire its service port to the **bridge** port of the HomeKit accessory nodes (Switch, Light,
     Temperature…). Each one becomes an accessory of this bridge in the Home app.
@@ -25,11 +25,11 @@ class HomeKitBridge(Server):
        (its name), then type the code.
     3. The status turns green: `paired — N accessories`. Put the accessories in their rooms.
 
-    The iPhone and BlueNode must be on the same network. In Docker, run BlueNode on the host network
+    The iPhone and Wirefly must be on the same network. In Docker, run Wirefly on the host network
     (`docker-compose.apple-home.yml`): the Home app finds the bridge through mDNS.
 
     ### Configuration
-    - **Name** — the bridge's name in the Home app. Default `BlueNode`.
+    - **Name** — the bridge's name in the Home app. Default `Wirefly`.
     - **Port** — the TCP port of the HomeKit server (1024 to 65535). Default `51826`; two bridges need two ports.
     - **Setup code** — the code typed in the Home app, as `123-45-678`. Empty (default): one is made up once
       and kept.

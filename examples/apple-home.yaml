@@ -7,7 +7,7 @@ nodes:
   x: 0
   y: -160
   config:
-    name: BlueNode
+    name: Wirefly
     port: 51826
   wires: []
 

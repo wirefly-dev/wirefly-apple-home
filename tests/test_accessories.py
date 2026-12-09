@@ -87,8 +87,12 @@ async def test_dict_sets_characteristics_by_name(wire) -> None:
         (hk.Temperature, "warm", "number"),
         (hk.Switch, "maybe", "true or false"),
         (hk.Button, "triple", "single, double or long"),
-        (hk.Switch, {"Nope": 1}, "Nope"),
-        (hk.Temperature, {"BatteryLevel": 3}, "BatteryLevel"),  # no battery option
+        (hk.Switch, {"Nope": 1}, "^unknown characteristic Nope for Switch$"),
+        (hk.Switch, {"Brightness": 5}, "^unknown characteristic Brightness for Switch$"),  # not "expected true or false"
+        (hk.Light, {"On": True, "Hue": 3}, "^unknown characteristic Hue for Lightbulb$"),  # colour option off
+        (hk.Thermostat, {"current": 20, "Nope": 1}, "Nope: not a setting"),  # friendly keys: the node's own message
+        (hk.Temperature, {"BatteryLevel": 3}, r"^unknown characteristic BatteryLevel for TemperatureSensor \(turn on the Battery option\)$"),
+        (hk.Temperature, {"StatusLowBattery": 1, "Foo": 2}, "^unknown characteristic StatusLowBattery, Foo for TemperatureSensor \\(turn"),
     ],
 )
 async def test_bad_input_is_an_error_and_changes_nothing(wire, cls, payload, match) -> None:

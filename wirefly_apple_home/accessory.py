@@ -19,6 +19,7 @@ from pyhap.service import Service
 
 NO_BRIDGE = "connect a HomeKit bridge"
 BATTERY = "BatteryService"
+BATTERY_CHARS = {"BatteryLevel", "StatusLowBattery", "ChargingState"}
 TRUE = {"true", "on", "1", "yes"}
 FALSE = {"false", "off", "0", "no"}
 
@@ -179,7 +180,12 @@ class AccessoryNode(Node):
         if self.acc is None:
             raise RuntimeError(self._error or NO_BRIDGE)
         payload = msg.get("payload")
-        if isinstance(payload, dict) and payload and all(isinstance(k, str) and self._char(k) is not None for k in payload):
+        if isinstance(payload, dict) and payload and all(isinstance(k, str) and k[:1].isupper() for k in payload):
+            # HomeKit characteristic names (friendly keys are lower case): say which ones the accessory lacks
+            unknown = [k for k in payload if self._char(k) is None]
+            if unknown:
+                hint = " (turn on the Battery option)" if set(unknown) & BATTERY_CHARS and not self.config.battery else ""
+                raise ValueError(f"unknown characteristic {', '.join(unknown)} for {self.service_name()}{hint}")
             values = payload
         else:
             values = self.to_chars(payload)

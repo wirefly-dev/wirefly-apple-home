@@ -86,7 +86,7 @@ async def test_dict_sets_characteristics_by_name(wire) -> None:
     [
         (hk.Temperature, "warm", "number"),
         (hk.Switch, "maybe", "true or false"),
-        (hk.Button, "triple", "single, double or long"),
+        (hk.Button, "triple", "^expected single, double or long, got 'triple'$"),  # the choices once
         (hk.Switch, {"Nope": 1}, "^unknown characteristic Nope for Switch$"),
         (hk.Switch, {"Brightness": 5}, "^unknown characteristic Brightness for Switch$"),  # not "expected true or false"
         (hk.Light, {"On": True, "Hue": 3}, "^unknown characteristic Hue for Lightbulb$"),  # colour option off

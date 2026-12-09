@@ -59,11 +59,12 @@ def friendly(payload: Any, keys: dict[str, str], what: str) -> dict[str, Any]:
     return {keys[k]: v for k, v in payload.items()}
 
 
-def as_choice(value: Any, choices: dict[str, int], what: str) -> int:
+def as_choice(value: Any, choices: dict[str, int]) -> int:
+    """The number of a choice given by its name (any case). ValueError naming the choices otherwise."""
     key = str(value).strip().lower()
     if key not in choices:
         names = list(choices)
-        raise ValueError(f"expected {what}: {', '.join(names[:-1])} or {names[-1]}, got {value!r}")
+        raise ValueError(f"expected {', '.join(names[:-1])} or {names[-1]}, got {value!r}")
     return choices[key]
 
 

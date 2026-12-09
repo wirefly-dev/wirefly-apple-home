@@ -100,7 +100,7 @@ class Button(AccessoryNode):
 {COMMON}"""
 
     def to_chars(self, payload: Any) -> dict[str, Any]:
-        return {"ProgrammableSwitchEvent": as_choice(payload, self.PRESSES, "single, double or long")}
+        return {"ProgrammableSwitchEvent": as_choice(payload, self.PRESSES)}
 
 
 # ---------------------------------------------------------------- sensors
@@ -301,7 +301,7 @@ A change made in the Home app: `{{"target": 22.5}}` or `{{"mode": "auto"}}`.
             return {"CurrentTemperature": as_number(payload)}
         out = friendly(payload, {"current": "CurrentTemperature", "target": "TargetTemperature", "mode": "mode"}, "a dict")
         if "mode" in out:
-            mode = as_choice(out.pop("mode"), self.MODES, "off, heat, cool or auto")
+            mode = as_choice(out.pop("mode"), self.MODES)
             out["TargetHeatingCoolingState"] = mode
             if mode != 3:  # the current state is off, heating or cooling: auto is only a target
                 out["CurrentHeatingCoolingState"] = mode
@@ -356,7 +356,7 @@ What the Home app asks: `"open"` or `"closed"`.
 {COMMON}"""
 
     def to_chars(self, payload: Any) -> dict[str, Any]:
-        state = as_choice(payload, self.STATES, "open, closed, opening, closing or stopped")
+        state = as_choice(payload, self.STATES)
         out: dict[str, Any] = {"CurrentDoorState": state, "ObstructionDetected": False}
         target = self.TARGETS.get(str(payload).strip().lower())
         if target is not None:

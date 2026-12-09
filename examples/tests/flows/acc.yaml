@@ -1,0 +1,1328 @@
+id: acc
+label: Accessories
+nodes:
+- id: acc-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Accessories
+    text: 'Each accessory of the test bridge takes the values its help describes (Complete: handled without
+      error).'
+  wires: []
+- id: acc-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: apple-home-tests-results
+  wires: []
+- id: acc-bridge
+  type: server-ref
+  x: 0
+  y: -200
+  config:
+    server: bridge-node
+  wires: []
+- id: acc-switch-true-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: Switch: true'
+    code:
+      $file: acc/acc-switch-true-check.py
+  wires: [[acc-switch-true-light, acc-report]]
+- id: acc-switch-true-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: 'Switch: true'
+    group: Tests
+    label: 'Accessories · Switch: true'
+    property: ok
+  wires: []
+- id: acc-switch-true-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: 'Switch: true'
+    once: true
+    payload: 'true'
+  wires: [[acc-switch-true-node]]
+- id: acc-switch-true-node
+  type: homekit-switch
+  x: 230
+  y: 0
+  config:
+    name: 'Switch: true'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-switch-true-done
+  type: complete
+  x: 460
+  y: 0
+  config:
+    nodes:
+    - acc-switch-true-node
+  wires: [[acc-switch-true-check]]
+- id: acc-switch-true-error
+  type: catch
+  x: 460
+  y: 60
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-switch-true-node
+  wires: [[acc-switch-true-check]]
+- id: acc-switch-off-check
+  type: function
+  x: 920
+  y: 140
+  config:
+    name: 'check: Switch: "off"'
+    code:
+      $file: acc/acc-switch-off-check.py
+  wires: [[acc-switch-off-light, acc-report]]
+- id: acc-switch-off-light
+  type: ui-light
+  x: 1150
+  y: 140
+  config:
+    name: 'Switch: "off"'
+    group: Tests
+    label: 'Accessories · Switch: "off"'
+    property: ok
+  wires: []
+- id: acc-switch-off-in
+  type: inject
+  x: 0
+  y: 140
+  config:
+    name: 'Switch: "off"'
+    once: true
+    payload: '"off"'
+  wires: [[acc-switch-off-node]]
+- id: acc-switch-off-node
+  type: homekit-switch
+  x: 230
+  y: 140
+  config:
+    name: 'Switch: "off"'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-switch-off-done
+  type: complete
+  x: 460
+  y: 140
+  config:
+    nodes:
+    - acc-switch-off-node
+  wires: [[acc-switch-off-check]]
+- id: acc-switch-off-error
+  type: catch
+  x: 460
+  y: 200
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-switch-off-node
+  wires: [[acc-switch-off-check]]
+- id: acc-switch-a-characteristic-check
+  type: function
+  x: 920
+  y: 280
+  config:
+    name: 'check: Switch: a characteristic'
+    code:
+      $file: acc/acc-switch-a-characteristic-check.py
+  wires: [[acc-switch-a-characteristic-light, acc-report]]
+- id: acc-switch-a-characteristic-light
+  type: ui-light
+  x: 1150
+  y: 280
+  config:
+    name: 'Switch: a characteristic'
+    group: Tests
+    label: 'Accessories · Switch: a characteristic'
+    property: ok
+  wires: []
+- id: acc-switch-a-characteristic-in
+  type: inject
+  x: 0
+  y: 280
+  config:
+    name: 'Switch: a characteristic'
+    once: true
+    payload: '{"On": true}'
+  wires: [[acc-switch-a-characteristic-node]]
+- id: acc-switch-a-characteristic-node
+  type: homekit-switch
+  x: 230
+  y: 280
+  config:
+    name: 'Switch: a characteristic'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-switch-a-characteristic-done
+  type: complete
+  x: 460
+  y: 280
+  config:
+    nodes:
+    - acc-switch-a-characteristic-node
+  wires: [[acc-switch-a-characteristic-check]]
+- id: acc-switch-a-characteristic-error
+  type: catch
+  x: 460
+  y: 340
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-switch-a-characteristic-node
+  wires: [[acc-switch-a-characteristic-check]]
+- id: acc-outlet-1-check
+  type: function
+  x: 920
+  y: 420
+  config:
+    name: 'check: Outlet: 1'
+    code:
+      $file: acc/acc-outlet-1-check.py
+  wires: [[acc-outlet-1-light, acc-report]]
+- id: acc-outlet-1-light
+  type: ui-light
+  x: 1150
+  y: 420
+  config:
+    name: 'Outlet: 1'
+    group: Tests
+    label: 'Accessories · Outlet: 1'
+    property: ok
+  wires: []
+- id: acc-outlet-1-in
+  type: inject
+  x: 0
+  y: 420
+  config:
+    name: 'Outlet: 1'
+    once: true
+    payload: '1'
+  wires: [[acc-outlet-1-node]]
+- id: acc-outlet-1-node
+  type: homekit-outlet
+  x: 230
+  y: 420
+  config:
+    name: 'Outlet: 1'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-outlet-1-done
+  type: complete
+  x: 460
+  y: 420
+  config:
+    nodes:
+    - acc-outlet-1-node
+  wires: [[acc-outlet-1-check]]
+- id: acc-outlet-1-error
+  type: catch
+  x: 460
+  y: 480
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-outlet-1-node
+  wires: [[acc-outlet-1-check]]
+- id: acc-button-double-press-check
+  type: function
+  x: 920
+  y: 560
+  config:
+    name: 'check: Button: double press'
+    code:
+      $file: acc/acc-button-double-press-check.py
+  wires: [[acc-button-double-press-light, acc-report]]
+- id: acc-button-double-press-light
+  type: ui-light
+  x: 1150
+  y: 560
+  config:
+    name: 'Button: double press'
+    group: Tests
+    label: 'Accessories · Button: double press'
+    property: ok
+  wires: []
+- id: acc-button-double-press-in
+  type: inject
+  x: 0
+  y: 560
+  config:
+    name: 'Button: double press'
+    once: true
+    payload: '"double"'
+  wires: [[acc-button-double-press-node]]
+- id: acc-button-double-press-node
+  type: homekit-button
+  x: 230
+  y: 560
+  config:
+    name: 'Button: double press'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-button-double-press-done
+  type: complete
+  x: 460
+  y: 560
+  config:
+    nodes:
+    - acc-button-double-press-node
+  wires: [[acc-button-double-press-check]]
+- id: acc-button-double-press-error
+  type: catch
+  x: 460
+  y: 620
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-button-double-press-node
+  wires: [[acc-button-double-press-check]]
+- id: acc-temperature-21-5-check
+  type: function
+  x: 920
+  y: 700
+  config:
+    name: 'check: Temperature: 21.5'
+    code:
+      $file: acc/acc-temperature-21-5-check.py
+  wires: [[acc-temperature-21-5-light, acc-report]]
+- id: acc-temperature-21-5-light
+  type: ui-light
+  x: 1150
+  y: 700
+  config:
+    name: 'Temperature: 21.5'
+    group: Tests
+    label: 'Accessories · Temperature: 21.5'
+    property: ok
+  wires: []
+- id: acc-temperature-21-5-in
+  type: inject
+  x: 0
+  y: 700
+  config:
+    name: 'Temperature: 21.5'
+    once: true
+    payload: '21.5'
+  wires: [[acc-temperature-21-5-node]]
+- id: acc-temperature-21-5-node
+  type: homekit-temperature
+  x: 230
+  y: 700
+  config:
+    name: 'Temperature: 21.5'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-temperature-21-5-done
+  type: complete
+  x: 460
+  y: 700
+  config:
+    nodes:
+    - acc-temperature-21-5-node
+  wires: [[acc-temperature-21-5-check]]
+- id: acc-temperature-21-5-error
+  type: catch
+  x: 460
+  y: 760
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-temperature-21-5-node
+  wires: [[acc-temperature-21-5-check]]
+- id: acc-temperature-3-5-check
+  type: function
+  x: 920
+  y: 840
+  config:
+    name: 'check: Temperature: "-3.5"'
+    code:
+      $file: acc/acc-temperature-3-5-check.py
+  wires: [[acc-temperature-3-5-light, acc-report]]
+- id: acc-temperature-3-5-light
+  type: ui-light
+  x: 1150
+  y: 840
+  config:
+    name: 'Temperature: "-3.5"'
+    group: Tests
+    label: 'Accessories · Temperature: "-3.5"'
+    property: ok
+  wires: []
+- id: acc-temperature-3-5-in
+  type: inject
+  x: 0
+  y: 840
+  config:
+    name: 'Temperature: "-3.5"'
+    once: true
+    payload: '"-3.5"'
+  wires: [[acc-temperature-3-5-node]]
+- id: acc-temperature-3-5-node
+  type: homekit-temperature
+  x: 230
+  y: 840
+  config:
+    name: 'Temperature: "-3.5"'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-temperature-3-5-done
+  type: complete
+  x: 460
+  y: 840
+  config:
+    nodes:
+    - acc-temperature-3-5-node
+  wires: [[acc-temperature-3-5-check]]
+- id: acc-temperature-3-5-error
+  type: catch
+  x: 460
+  y: 900
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-temperature-3-5-node
+  wires: [[acc-temperature-3-5-check]]
+- id: acc-temperature-battery-low-check
+  type: function
+  x: 920
+  y: 980
+  config:
+    name: 'check: Temperature: battery low'
+    code:
+      $file: acc/acc-temperature-battery-low-check.py
+  wires: [[acc-temperature-battery-low-light, acc-report]]
+- id: acc-temperature-battery-low-light
+  type: ui-light
+  x: 1150
+  y: 980
+  config:
+    name: 'Temperature: battery low'
+    group: Tests
+    label: 'Accessories · Temperature: battery low'
+    property: ok
+  wires: []
+- id: acc-temperature-battery-low-in
+  type: inject
+  x: 0
+  y: 980
+  config:
+    name: 'Temperature: battery low'
+    once: true
+    payload: '{"BatteryLevel": 15, "StatusLowBattery": 1}'
+  wires: [[acc-temperature-battery-low-node]]
+- id: acc-temperature-battery-low-node
+  type: homekit-temperature
+  x: 230
+  y: 980
+  config:
+    name: 'Temperature: battery low'
+    battery: true
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-temperature-battery-low-done
+  type: complete
+  x: 460
+  y: 980
+  config:
+    nodes:
+    - acc-temperature-battery-low-node
+  wires: [[acc-temperature-battery-low-check]]
+- id: acc-temperature-battery-low-error
+  type: catch
+  x: 460
+  y: 1040
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-temperature-battery-low-node
+  wires: [[acc-temperature-battery-low-check]]
+- id: acc-humidity-55-check
+  type: function
+  x: 920
+  y: 1120
+  config:
+    name: 'check: Humidity: 55'
+    code:
+      $file: acc/acc-humidity-55-check.py
+  wires: [[acc-humidity-55-light, acc-report]]
+- id: acc-humidity-55-light
+  type: ui-light
+  x: 1150
+  y: 1120
+  config:
+    name: 'Humidity: 55'
+    group: Tests
+    label: 'Accessories · Humidity: 55'
+    property: ok
+  wires: []
+- id: acc-humidity-55-in
+  type: inject
+  x: 0
+  y: 1120
+  config:
+    name: 'Humidity: 55'
+    once: true
+    payload: '55'
+  wires: [[acc-humidity-55-node]]
+- id: acc-humidity-55-node
+  type: homekit-humidity
+  x: 230
+  y: 1120
+  config:
+    name: 'Humidity: 55'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-humidity-55-done
+  type: complete
+  x: 460
+  y: 1120
+  config:
+    nodes:
+    - acc-humidity-55-node
+  wires: [[acc-humidity-55-check]]
+- id: acc-humidity-55-error
+  type: catch
+  x: 460
+  y: 1180
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-humidity-55-node
+  wires: [[acc-humidity-55-check]]
+- id: acc-light-level-0-lux-check
+  type: function
+  x: 920
+  y: 1260
+  config:
+    name: 'check: Light level: 0 lux'
+    code:
+      $file: acc/acc-light-level-0-lux-check.py
+  wires: [[acc-light-level-0-lux-light, acc-report]]
+- id: acc-light-level-0-lux-light
+  type: ui-light
+  x: 1150
+  y: 1260
+  config:
+    name: 'Light level: 0 lux'
+    group: Tests
+    label: 'Accessories · Light level: 0 lux'
+    property: ok
+  wires: []
+- id: acc-light-level-0-lux-in
+  type: inject
+  x: 0
+  y: 1260
+  config:
+    name: 'Light level: 0 lux'
+    once: true
+    payload: '0'
+  wires: [[acc-light-level-0-lux-node]]
+- id: acc-light-level-0-lux-node
+  type: homekit-light-level
+  x: 230
+  y: 1260
+  config:
+    name: 'Light level: 0 lux'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-light-level-0-lux-done
+  type: complete
+  x: 460
+  y: 1260
+  config:
+    nodes:
+    - acc-light-level-0-lux-node
+  wires: [[acc-light-level-0-lux-check]]
+- id: acc-light-level-0-lux-error
+  type: catch
+  x: 460
+  y: 1320
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-light-level-0-lux-node
+  wires: [[acc-light-level-0-lux-check]]
+- id: acc-motion-true-check
+  type: function
+  x: 920
+  y: 1400
+  config:
+    name: 'check: Motion: true'
+    code:
+      $file: acc/acc-motion-true-check.py
+  wires: [[acc-motion-true-light, acc-report]]
+- id: acc-motion-true-light
+  type: ui-light
+  x: 1150
+  y: 1400
+  config:
+    name: 'Motion: true'
+    group: Tests
+    label: 'Accessories · Motion: true'
+    property: ok
+  wires: []
+- id: acc-motion-true-in
+  type: inject
+  x: 0
+  y: 1400
+  config:
+    name: 'Motion: true'
+    once: true
+    payload: 'true'
+  wires: [[acc-motion-true-node]]
+- id: acc-motion-true-node
+  type: homekit-motion
+  x: 230
+  y: 1400
+  config:
+    name: 'Motion: true'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-motion-true-done
+  type: complete
+  x: 460
+  y: 1400
+  config:
+    nodes:
+    - acc-motion-true-node
+  wires: [[acc-motion-true-check]]
+- id: acc-motion-true-error
+  type: catch
+  x: 460
+  y: 1460
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-motion-true-node
+  wires: [[acc-motion-true-check]]
+- id: acc-occupancy-yes-check
+  type: function
+  x: 920
+  y: 1540
+  config:
+    name: 'check: Occupancy: "yes"'
+    code:
+      $file: acc/acc-occupancy-yes-check.py
+  wires: [[acc-occupancy-yes-light, acc-report]]
+- id: acc-occupancy-yes-light
+  type: ui-light
+  x: 1150
+  y: 1540
+  config:
+    name: 'Occupancy: "yes"'
+    group: Tests
+    label: 'Accessories · Occupancy: "yes"'
+    property: ok
+  wires: []
+- id: acc-occupancy-yes-in
+  type: inject
+  x: 0
+  y: 1540
+  config:
+    name: 'Occupancy: "yes"'
+    once: true
+    payload: '"yes"'
+  wires: [[acc-occupancy-yes-node]]
+- id: acc-occupancy-yes-node
+  type: homekit-occupancy
+  x: 230
+  y: 1540
+  config:
+    name: 'Occupancy: "yes"'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-occupancy-yes-done
+  type: complete
+  x: 460
+  y: 1540
+  config:
+    nodes:
+    - acc-occupancy-yes-node
+  wires: [[acc-occupancy-yes-check]]
+- id: acc-occupancy-yes-error
+  type: catch
+  x: 460
+  y: 1600
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-occupancy-yes-node
+  wires: [[acc-occupancy-yes-check]]
+- id: acc-contact-open-check
+  type: function
+  x: 920
+  y: 1680
+  config:
+    name: 'check: Contact: open'
+    code:
+      $file: acc/acc-contact-open-check.py
+  wires: [[acc-contact-open-light, acc-report]]
+- id: acc-contact-open-light
+  type: ui-light
+  x: 1150
+  y: 1680
+  config:
+    name: 'Contact: open'
+    group: Tests
+    label: 'Accessories · Contact: open'
+    property: ok
+  wires: []
+- id: acc-contact-open-in
+  type: inject
+  x: 0
+  y: 1680
+  config:
+    name: 'Contact: open'
+    once: true
+    payload: 'false'
+  wires: [[acc-contact-open-node]]
+- id: acc-contact-open-node
+  type: homekit-contact
+  x: 230
+  y: 1680
+  config:
+    name: 'Contact: open'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-contact-open-done
+  type: complete
+  x: 460
+  y: 1680
+  config:
+    nodes:
+    - acc-contact-open-node
+  wires: [[acc-contact-open-check]]
+- id: acc-contact-open-error
+  type: catch
+  x: 460
+  y: 1740
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-contact-open-node
+  wires: [[acc-contact-open-check]]
+- id: acc-leak-false-check
+  type: function
+  x: 920
+  y: 1820
+  config:
+    name: 'check: Leak: false'
+    code:
+      $file: acc/acc-leak-false-check.py
+  wires: [[acc-leak-false-light, acc-report]]
+- id: acc-leak-false-light
+  type: ui-light
+  x: 1150
+  y: 1820
+  config:
+    name: 'Leak: false'
+    group: Tests
+    label: 'Accessories · Leak: false'
+    property: ok
+  wires: []
+- id: acc-leak-false-in
+  type: inject
+  x: 0
+  y: 1820
+  config:
+    name: 'Leak: false'
+    once: true
+    payload: 'false'
+  wires: [[acc-leak-false-node]]
+- id: acc-leak-false-node
+  type: homekit-leak
+  x: 230
+  y: 1820
+  config:
+    name: 'Leak: false'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-leak-false-done
+  type: complete
+  x: 460
+  y: 1820
+  config:
+    nodes:
+    - acc-leak-false-node
+  wires: [[acc-leak-false-check]]
+- id: acc-leak-false-error
+  type: catch
+  x: 460
+  y: 1880
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-leak-false-node
+  wires: [[acc-leak-false-check]]
+- id: acc-smoke-true-check
+  type: function
+  x: 920
+  y: 1960
+  config:
+    name: 'check: Smoke: true'
+    code:
+      $file: acc/acc-smoke-true-check.py
+  wires: [[acc-smoke-true-light, acc-report]]
+- id: acc-smoke-true-light
+  type: ui-light
+  x: 1150
+  y: 1960
+  config:
+    name: 'Smoke: true'
+    group: Tests
+    label: 'Accessories · Smoke: true'
+    property: ok
+  wires: []
+- id: acc-smoke-true-in
+  type: inject
+  x: 0
+  y: 1960
+  config:
+    name: 'Smoke: true'
+    once: true
+    payload: 'true'
+  wires: [[acc-smoke-true-node]]
+- id: acc-smoke-true-node
+  type: homekit-smoke
+  x: 230
+  y: 1960
+  config:
+    name: 'Smoke: true'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-smoke-true-done
+  type: complete
+  x: 460
+  y: 1960
+  config:
+    nodes:
+    - acc-smoke-true-node
+  wires: [[acc-smoke-true-check]]
+- id: acc-smoke-true-error
+  type: catch
+  x: 460
+  y: 2020
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-smoke-true-node
+  wires: [[acc-smoke-true-check]]
+- id: acc-light-on-at-40-check
+  type: function
+  x: 920
+  y: 2100
+  config:
+    name: 'check: Light: on at 40 %'
+    code:
+      $file: acc/acc-light-on-at-40-check.py
+  wires: [[acc-light-on-at-40-light, acc-report]]
+- id: acc-light-on-at-40-light
+  type: ui-light
+  x: 1150
+  y: 2100
+  config:
+    name: 'Light: on at 40 %'
+    group: Tests
+    label: 'Accessories · Light: on at 40 %'
+    property: ok
+  wires: []
+- id: acc-light-on-at-40-in
+  type: inject
+  x: 0
+  y: 2100
+  config:
+    name: 'Light: on at 40 %'
+    once: true
+    payload: '{"on": true, "brightness": 40}'
+  wires: [[acc-light-on-at-40-node]]
+- id: acc-light-on-at-40-node
+  type: homekit-light
+  x: 230
+  y: 2100
+  config:
+    name: 'Light: on at 40 %'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-light-on-at-40-done
+  type: complete
+  x: 460
+  y: 2100
+  config:
+    nodes:
+    - acc-light-on-at-40-node
+  wires: [[acc-light-on-at-40-check]]
+- id: acc-light-on-at-40-error
+  type: catch
+  x: 460
+  y: 2160
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-light-on-at-40-node
+  wires: [[acc-light-on-at-40-check]]
+- id: acc-light-colour-check
+  type: function
+  x: 920
+  y: 2240
+  config:
+    name: 'check: Light: colour'
+    code:
+      $file: acc/acc-light-colour-check.py
+  wires: [[acc-light-colour-light, acc-report]]
+- id: acc-light-colour-light
+  type: ui-light
+  x: 1150
+  y: 2240
+  config:
+    name: 'Light: colour'
+    group: Tests
+    label: 'Accessories · Light: colour'
+    property: ok
+  wires: []
+- id: acc-light-colour-in
+  type: inject
+  x: 0
+  y: 2240
+  config:
+    name: 'Light: colour'
+    once: true
+    payload: '{"hue": 120, "saturation": 50, "color_temperature": 300}'
+  wires: [[acc-light-colour-node]]
+- id: acc-light-colour-node
+  type: homekit-light
+  x: 230
+  y: 2240
+  config:
+    name: 'Light: colour'
+    color: true
+    color_temperature: true
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-light-colour-done
+  type: complete
+  x: 460
+  y: 2240
+  config:
+    nodes:
+    - acc-light-colour-node
+  wires: [[acc-light-colour-check]]
+- id: acc-light-colour-error
+  type: catch
+  x: 460
+  y: 2300
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-light-colour-node
+  wires: [[acc-light-colour-check]]
+- id: acc-window-covering-50-check
+  type: function
+  x: 920
+  y: 2380
+  config:
+    name: 'check: Window covering: 50'
+    code:
+      $file: acc/acc-window-covering-50-check.py
+  wires: [[acc-window-covering-50-light, acc-report]]
+- id: acc-window-covering-50-light
+  type: ui-light
+  x: 1150
+  y: 2380
+  config:
+    name: 'Window covering: 50'
+    group: Tests
+    label: 'Accessories · Window covering: 50'
+    property: ok
+  wires: []
+- id: acc-window-covering-50-in
+  type: inject
+  x: 0
+  y: 2380
+  config:
+    name: 'Window covering: 50'
+    once: true
+    payload: '50'
+  wires: [[acc-window-covering-50-node]]
+- id: acc-window-covering-50-node
+  type: homekit-window-covering
+  x: 230
+  y: 2380
+  config:
+    name: 'Window covering: 50'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-window-covering-50-done
+  type: complete
+  x: 460
+  y: 2380
+  config:
+    nodes:
+    - acc-window-covering-50-node
+  wires: [[acc-window-covering-50-check]]
+- id: acc-window-covering-50-error
+  type: catch
+  x: 460
+  y: 2440
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-window-covering-50-node
+  wires: [[acc-window-covering-50-check]]
+- id: acc-thermostat-heat-to-21-check
+  type: function
+  x: 920
+  y: 2520
+  config:
+    name: 'check: Thermostat: heat to 21'
+    code:
+      $file: acc/acc-thermostat-heat-to-21-check.py
+  wires: [[acc-thermostat-heat-to-21-light, acc-report]]
+- id: acc-thermostat-heat-to-21-light
+  type: ui-light
+  x: 1150
+  y: 2520
+  config:
+    name: 'Thermostat: heat to 21'
+    group: Tests
+    label: 'Accessories · Thermostat: heat to 21'
+    property: ok
+  wires: []
+- id: acc-thermostat-heat-to-21-in
+  type: inject
+  x: 0
+  y: 2520
+  config:
+    name: 'Thermostat: heat to 21'
+    once: true
+    payload: '{"current": 19.5, "target": 21, "mode": "heat"}'
+  wires: [[acc-thermostat-heat-to-21-node]]
+- id: acc-thermostat-heat-to-21-node
+  type: homekit-thermostat
+  x: 230
+  y: 2520
+  config:
+    name: 'Thermostat: heat to 21'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-thermostat-heat-to-21-done
+  type: complete
+  x: 460
+  y: 2520
+  config:
+    nodes:
+    - acc-thermostat-heat-to-21-node
+  wires: [[acc-thermostat-heat-to-21-check]]
+- id: acc-thermostat-heat-to-21-error
+  type: catch
+  x: 460
+  y: 2580
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-thermostat-heat-to-21-node
+  wires: [[acc-thermostat-heat-to-21-check]]
+- id: acc-thermostat-auto-check
+  type: function
+  x: 920
+  y: 2660
+  config:
+    name: 'check: Thermostat: auto'
+    code:
+      $file: acc/acc-thermostat-auto-check.py
+  wires: [[acc-thermostat-auto-light, acc-report]]
+- id: acc-thermostat-auto-light
+  type: ui-light
+  x: 1150
+  y: 2660
+  config:
+    name: 'Thermostat: auto'
+    group: Tests
+    label: 'Accessories · Thermostat: auto'
+    property: ok
+  wires: []
+- id: acc-thermostat-auto-in
+  type: inject
+  x: 0
+  y: 2660
+  config:
+    name: 'Thermostat: auto'
+    once: true
+    payload: '{"mode": "auto"}'
+  wires: [[acc-thermostat-auto-node]]
+- id: acc-thermostat-auto-node
+  type: homekit-thermostat
+  x: 230
+  y: 2660
+  config:
+    name: 'Thermostat: auto'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-thermostat-auto-done
+  type: complete
+  x: 460
+  y: 2660
+  config:
+    nodes:
+    - acc-thermostat-auto-node
+  wires: [[acc-thermostat-auto-check]]
+- id: acc-thermostat-auto-error
+  type: catch
+  x: 460
+  y: 2720
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-thermostat-auto-node
+  wires: [[acc-thermostat-auto-check]]
+- id: acc-lock-locked-check
+  type: function
+  x: 920
+  y: 2800
+  config:
+    name: 'check: Lock: locked'
+    code:
+      $file: acc/acc-lock-locked-check.py
+  wires: [[acc-lock-locked-light, acc-report]]
+- id: acc-lock-locked-light
+  type: ui-light
+  x: 1150
+  y: 2800
+  config:
+    name: 'Lock: locked'
+    group: Tests
+    label: 'Accessories · Lock: locked'
+    property: ok
+  wires: []
+- id: acc-lock-locked-in
+  type: inject
+  x: 0
+  y: 2800
+  config:
+    name: 'Lock: locked'
+    once: true
+    payload: 'true'
+  wires: [[acc-lock-locked-node]]
+- id: acc-lock-locked-node
+  type: homekit-lock
+  x: 230
+  y: 2800
+  config:
+    name: 'Lock: locked'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-lock-locked-done
+  type: complete
+  x: 460
+  y: 2800
+  config:
+    nodes:
+    - acc-lock-locked-node
+  wires: [[acc-lock-locked-check]]
+- id: acc-lock-locked-error
+  type: catch
+  x: 460
+  y: 2860
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-lock-locked-node
+  wires: [[acc-lock-locked-check]]
+- id: acc-garage-door-opening-check
+  type: function
+  x: 920
+  y: 2940
+  config:
+    name: 'check: Garage door: opening'
+    code:
+      $file: acc/acc-garage-door-opening-check.py
+  wires: [[acc-garage-door-opening-light, acc-report]]
+- id: acc-garage-door-opening-light
+  type: ui-light
+  x: 1150
+  y: 2940
+  config:
+    name: 'Garage door: opening'
+    group: Tests
+    label: 'Accessories · Garage door: opening'
+    property: ok
+  wires: []
+- id: acc-garage-door-opening-in
+  type: inject
+  x: 0
+  y: 2940
+  config:
+    name: 'Garage door: opening'
+    once: true
+    payload: '"opening"'
+  wires: [[acc-garage-door-opening-node]]
+- id: acc-garage-door-opening-node
+  type: homekit-garage-door
+  x: 230
+  y: 2940
+  config:
+    name: 'Garage door: opening'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-garage-door-opening-done
+  type: complete
+  x: 460
+  y: 2940
+  config:
+    nodes:
+    - acc-garage-door-opening-node
+  wires: [[acc-garage-door-opening-check]]
+- id: acc-garage-door-opening-error
+  type: catch
+  x: 460
+  y: 3000
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-garage-door-opening-node
+  wires: [[acc-garage-door-opening-check]]
+- id: acc-fan-on-at-60-check
+  type: function
+  x: 920
+  y: 3080
+  config:
+    name: 'check: Fan: on at 60 %'
+    code:
+      $file: acc/acc-fan-on-at-60-check.py
+  wires: [[acc-fan-on-at-60-light, acc-report]]
+- id: acc-fan-on-at-60-light
+  type: ui-light
+  x: 1150
+  y: 3080
+  config:
+    name: 'Fan: on at 60 %'
+    group: Tests
+    label: 'Accessories · Fan: on at 60 %'
+    property: ok
+  wires: []
+- id: acc-fan-on-at-60-in
+  type: inject
+  x: 0
+  y: 3080
+  config:
+    name: 'Fan: on at 60 %'
+    once: true
+    payload: '{"on": true, "speed": 60}'
+  wires: [[acc-fan-on-at-60-node]]
+- id: acc-fan-on-at-60-node
+  type: homekit-fan
+  x: 230
+  y: 3080
+  config:
+    name: 'Fan: on at 60 %'
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-fan-on-at-60-done
+  type: complete
+  x: 460
+  y: 3080
+  config:
+    nodes:
+    - acc-fan-on-at-60-node
+  wires: [[acc-fan-on-at-60-check]]
+- id: acc-fan-on-at-60-error
+  type: catch
+  x: 460
+  y: 3140
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-fan-on-at-60-node
+  wires: [[acc-fan-on-at-60-check]]
+- id: acc-air-purifier-generic-check
+  type: function
+  x: 920
+  y: 3220
+  config:
+    name: 'check: Air purifier (generic)'
+    code:
+      $file: acc/acc-air-purifier-generic-check.py
+  wires: [[acc-air-purifier-generic-light, acc-report]]
+- id: acc-air-purifier-generic-light
+  type: ui-light
+  x: 1150
+  y: 3220
+  config:
+    name: Air purifier (generic)
+    group: Tests
+    label: Accessories · Air purifier (generic)
+    property: ok
+  wires: []
+- id: acc-air-purifier-generic-in
+  type: inject
+  x: 0
+  y: 3220
+  config:
+    name: Air purifier (generic)
+    once: true
+    payload: '{"Active": 1, "RotationSpeed": 20}'
+  wires: [[acc-air-purifier-generic-node]]
+- id: acc-air-purifier-generic-node
+  type: homekit-accessory
+  x: 230
+  y: 3220
+  config:
+    name: Air purifier (generic)
+    service: AirPurifier
+    characteristics: RotationSpeed
+  wires: [[]]
+  uses:
+    bridge: acc-bridge
+- id: acc-air-purifier-generic-done
+  type: complete
+  x: 460
+  y: 3220
+  config:
+    nodes:
+    - acc-air-purifier-generic-node
+  wires: [[acc-air-purifier-generic-check]]
+- id: acc-air-purifier-generic-error
+  type: catch
+  x: 460
+  y: 3280
+  config:
+    scope: selected nodes
+    nodes:
+    - acc-air-purifier-generic-node
+  wires: [[acc-air-purifier-generic-check]]

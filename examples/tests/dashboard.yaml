@@ -1,0 +1,214 @@
+pages:
+- Tests
+layouts:
+  Tests:
+  - id: summary-light
+    x: 0
+    y: 0
+    w: 3
+    h: 1
+  - id: summary-text
+    x: 3
+    y: 0
+    w: 9
+    h: 1
+  - id: bridge-waits-for-pairing-with-its-code-light
+    x: 0
+    y: 1
+    w: 3
+    h: 1
+  - id: bridge-answers-on-its-port-light
+    x: 3
+    y: 1
+    w: 3
+    h: 1
+  - id: bridge-found-on-the-network-light
+    x: 6
+    y: 1
+    w: 3
+    h: 1
+  - id: bridge-two-bridges-on-one-port-light
+    x: 9
+    y: 1
+    w: 3
+    h: 1
+  - id: acc-switch-true-light
+    x: 0
+    y: 2
+    w: 3
+    h: 1
+  - id: acc-switch-off-light
+    x: 3
+    y: 2
+    w: 3
+    h: 1
+  - id: acc-switch-a-characteristic-light
+    x: 6
+    y: 2
+    w: 3
+    h: 1
+  - id: acc-outlet-1-light
+    x: 9
+    y: 2
+    w: 3
+    h: 1
+  - id: acc-button-double-press-light
+    x: 0
+    y: 3
+    w: 3
+    h: 1
+  - id: acc-temperature-21-5-light
+    x: 3
+    y: 3
+    w: 3
+    h: 1
+  - id: acc-temperature-3-5-light
+    x: 6
+    y: 3
+    w: 3
+    h: 1
+  - id: acc-temperature-battery-low-light
+    x: 9
+    y: 3
+    w: 3
+    h: 1
+  - id: acc-humidity-55-light
+    x: 0
+    y: 4
+    w: 3
+    h: 1
+  - id: acc-light-level-0-lux-light
+    x: 3
+    y: 4
+    w: 3
+    h: 1
+  - id: acc-motion-true-light
+    x: 6
+    y: 4
+    w: 3
+    h: 1
+  - id: acc-occupancy-yes-light
+    x: 9
+    y: 4
+    w: 3
+    h: 1
+  - id: acc-contact-open-light
+    x: 0
+    y: 5
+    w: 3
+    h: 1
+  - id: acc-leak-false-light
+    x: 3
+    y: 5
+    w: 3
+    h: 1
+  - id: acc-smoke-true-light
+    x: 6
+    y: 5
+    w: 3
+    h: 1
+  - id: acc-light-on-at-40-light
+    x: 9
+    y: 5
+    w: 3
+    h: 1
+  - id: acc-light-colour-light
+    x: 0
+    y: 6
+    w: 3
+    h: 1
+  - id: acc-window-covering-50-light
+    x: 3
+    y: 6
+    w: 3
+    h: 1
+  - id: acc-thermostat-heat-to-21-light
+    x: 6
+    y: 6
+    w: 3
+    h: 1
+  - id: acc-thermostat-auto-light
+    x: 9
+    y: 6
+    w: 3
+    h: 1
+  - id: acc-lock-locked-light
+    x: 0
+    y: 7
+    w: 3
+    h: 1
+  - id: acc-garage-door-opening-light
+    x: 3
+    y: 7
+    w: 3
+    h: 1
+  - id: acc-fan-on-at-60-light
+    x: 6
+    y: 7
+    w: 3
+    h: 1
+  - id: acc-air-purifier-generic-light
+    x: 9
+    y: 7
+    w: 3
+    h: 1
+  - id: err-switch-maybe-light
+    x: 0
+    y: 8
+    w: 3
+    h: 1
+  - id: err-temperature-hot-light
+    x: 3
+    y: 8
+    w: 3
+    h: 1
+  - id: err-humidity-a-list-light
+    x: 6
+    y: 8
+    w: 3
+    h: 1
+  - id: err-button-triple-press-light
+    x: 9
+    y: 8
+    w: 3
+    h: 1
+  - id: err-light-unknown-setting-light
+    x: 0
+    y: 9
+    w: 3
+    h: 1
+  - id: err-light-colour-not-enabled-light
+    x: 3
+    y: 9
+    w: 3
+    h: 1
+  - id: err-thermostat-mode-dry-light
+    x: 6
+    y: 9
+    w: 3
+    h: 1
+  - id: err-garage-door-ajar-light
+    x: 9
+    y: 9
+    w: 3
+    h: 1
+  - id: err-switch-unknown-characteristic-light
+    x: 0
+    y: 10
+    w: 3
+    h: 1
+  - id: err-battery-without-the-option-light
+    x: 3
+    y: 10
+    w: 3
+    h: 1
+  - id: err-generic-unknown-service-light
+    x: 6
+    y: 10
+    w: 3
+    h: 1
+  - id: err-without-a-bridge-light
+    x: 9
+    y: 10
+    w: 3
+    h: 1

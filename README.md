@@ -7,9 +7,10 @@ accessory node is an accessory you can see, control with Siri and use in Home au
 ## Install
 
 In Wirefly: **Manage palette** › **Install** › *From git*, give this repository's address,
-`https://github.com/wirefly-dev/wirefly-apple-home` (a path to a local clone works too), check the preview (the code, and the Python
-packages it installs: HAP-python and what it needs), then **Install**. The nodes appear in the palette's
-**Home** category.
+`https://github.com/wirefly-dev/wirefly-apple-home` (a path to a local clone works too), then **Preview**.
+Wirefly reads `wirefly-pack.toml` and shows every check it made: the Wirefly version it needs (0.7 or later),
+the node files, and the Python packages it installs (HAP-python and what it needs). Read the code, then
+**Install**. The nodes appear in the palette's **Home** category.
 
 The Home app finds the bridge through mDNS on your local network:
 - Wirefly and the iPhone must be on the **same network** (same Wi-Fi / VLAN, multicast allowed);
@@ -68,6 +69,26 @@ cp examples/apple-home.yaml <project>/flows/
 
 Then pair the bridge (see above) and play with the inject buttons and the Home app.
 
+## Test flows
+
+`examples/tests` is a Wirefly project that checks the nodes for real, without an iPhone. Each check is a small
+flow: an inject, the node under test, a Function comparing what happened with what is expected, and a light on
+the **Tests** page; **All tests** turns green when the 40 checks pass (about 15 seconds).
+
+- **Bridge**: a test bridge, *Wirefly tests* on port 51836 with the code `031-45-154`, waits for pairing,
+  answers on its port as HomeKit does before pairing, and is found on the network (mDNS) as a bridge the Home
+  app can add; two bridges on one port: the second says so. The test bridge shows in the Home app while the
+  tests run: do not pair it.
+- **Accessories**: every node takes the values its help describes.
+- **Errors**: a payload of the wrong shape is an error a Catch node gets, with a message saying what is wrong.
+
+After installing the pack, copy the project's files into yours (they replace its flows: use an empty project)
+and restart Wirefly:
+
+```bash
+cp -r examples/tests/{flows,dashboard.yaml,wirefly.yaml} <project>/
+```
+
 ## Troubleshooting
 
 - **The bridge does not show in the Home app**: same network? Docker on the host network? A firewall
@@ -80,9 +101,10 @@ Then pair the bridge (see above) and play with the inject buttons and the Home a
 
 ```bash
 uv sync                 # Wirefly (../wirefly/backend, editable), HAP-python, pytest
-uv run pytest           # WIREFLY_OFFLINE=1 skips the install-as-a-pack test (it needs PyPI)
+uv run pytest           # WIREFLY_OFFLINE=1 skips the install-as-a-pack test (it needs PyPI),
+                        # WIREFLY_NO_NETWORK=1 the test flows (they run a real bridge on the network)
 ```
 
-The pack is what Wirefly reads from the repository: `requirements.txt`, the package `wirefly_apple_home/`
-(HAP glue, no node) and the node files at the root (`homekit_bridge.py`, `homekit_accessories.py`).
+The pack is what `wirefly-pack.toml` names: the node files at the root (`homekit_bridge.py`,
+`homekit_accessories.py`), the package `wirefly_apple_home/` (HAP glue, no node) and the Python dependencies.
 `pyproject.toml` and `tests/` are for development only.

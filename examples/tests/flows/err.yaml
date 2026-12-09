@@ -1,0 +1,673 @@
+id: err
+label: Errors
+nodes:
+- id: err-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Errors
+    text: A payload of the wrong shape is an error (Catch); nothing reaches the Home app then.
+  wires: []
+- id: err-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: apple-home-tests-results
+  wires: []
+- id: err-bridge
+  type: server-ref
+  x: 0
+  y: -200
+  config:
+    server: bridge-node
+  wires: []
+- id: err-switch-maybe-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: Switch: "maybe"'
+    code:
+      $file: err/err-switch-maybe-check.py
+  wires: [[err-switch-maybe-light, err-report]]
+- id: err-switch-maybe-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: 'Switch: "maybe"'
+    group: Tests
+    label: 'Errors · Switch: "maybe"'
+    property: ok
+  wires: []
+- id: err-switch-maybe-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: 'Switch: "maybe"'
+    once: true
+    payload: '"maybe"'
+  wires: [[err-switch-maybe-node]]
+- id: err-switch-maybe-node
+  type: homekit-switch
+  x: 230
+  y: 0
+  config:
+    name: 'Switch: "maybe"'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-switch-maybe-done
+  type: complete
+  x: 460
+  y: 0
+  config:
+    nodes:
+    - err-switch-maybe-node
+  wires: [[err-switch-maybe-check]]
+- id: err-switch-maybe-error
+  type: catch
+  x: 460
+  y: 60
+  config:
+    scope: selected nodes
+    nodes:
+    - err-switch-maybe-node
+  wires: [[err-switch-maybe-check]]
+- id: err-temperature-hot-check
+  type: function
+  x: 920
+  y: 140
+  config:
+    name: 'check: Temperature: "hot"'
+    code:
+      $file: err/err-temperature-hot-check.py
+  wires: [[err-temperature-hot-light, err-report]]
+- id: err-temperature-hot-light
+  type: ui-light
+  x: 1150
+  y: 140
+  config:
+    name: 'Temperature: "hot"'
+    group: Tests
+    label: 'Errors · Temperature: "hot"'
+    property: ok
+  wires: []
+- id: err-temperature-hot-in
+  type: inject
+  x: 0
+  y: 140
+  config:
+    name: 'Temperature: "hot"'
+    once: true
+    payload: '"hot"'
+  wires: [[err-temperature-hot-node]]
+- id: err-temperature-hot-node
+  type: homekit-temperature
+  x: 230
+  y: 140
+  config:
+    name: 'Temperature: "hot"'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-temperature-hot-done
+  type: complete
+  x: 460
+  y: 140
+  config:
+    nodes:
+    - err-temperature-hot-node
+  wires: [[err-temperature-hot-check]]
+- id: err-temperature-hot-error
+  type: catch
+  x: 460
+  y: 200
+  config:
+    scope: selected nodes
+    nodes:
+    - err-temperature-hot-node
+  wires: [[err-temperature-hot-check]]
+- id: err-humidity-a-list-check
+  type: function
+  x: 920
+  y: 280
+  config:
+    name: 'check: Humidity: a list'
+    code:
+      $file: err/err-humidity-a-list-check.py
+  wires: [[err-humidity-a-list-light, err-report]]
+- id: err-humidity-a-list-light
+  type: ui-light
+  x: 1150
+  y: 280
+  config:
+    name: 'Humidity: a list'
+    group: Tests
+    label: 'Errors · Humidity: a list'
+    property: ok
+  wires: []
+- id: err-humidity-a-list-in
+  type: inject
+  x: 0
+  y: 280
+  config:
+    name: 'Humidity: a list'
+    once: true
+    payload: '[50]'
+  wires: [[err-humidity-a-list-node]]
+- id: err-humidity-a-list-node
+  type: homekit-humidity
+  x: 230
+  y: 280
+  config:
+    name: 'Humidity: a list'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-humidity-a-list-done
+  type: complete
+  x: 460
+  y: 280
+  config:
+    nodes:
+    - err-humidity-a-list-node
+  wires: [[err-humidity-a-list-check]]
+- id: err-humidity-a-list-error
+  type: catch
+  x: 460
+  y: 340
+  config:
+    scope: selected nodes
+    nodes:
+    - err-humidity-a-list-node
+  wires: [[err-humidity-a-list-check]]
+- id: err-button-triple-press-check
+  type: function
+  x: 920
+  y: 420
+  config:
+    name: 'check: Button: triple press'
+    code:
+      $file: err/err-button-triple-press-check.py
+  wires: [[err-button-triple-press-light, err-report]]
+- id: err-button-triple-press-light
+  type: ui-light
+  x: 1150
+  y: 420
+  config:
+    name: 'Button: triple press'
+    group: Tests
+    label: 'Errors · Button: triple press'
+    property: ok
+  wires: []
+- id: err-button-triple-press-in
+  type: inject
+  x: 0
+  y: 420
+  config:
+    name: 'Button: triple press'
+    once: true
+    payload: '"triple"'
+  wires: [[err-button-triple-press-node]]
+- id: err-button-triple-press-node
+  type: homekit-button
+  x: 230
+  y: 420
+  config:
+    name: 'Button: triple press'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-button-triple-press-done
+  type: complete
+  x: 460
+  y: 420
+  config:
+    nodes:
+    - err-button-triple-press-node
+  wires: [[err-button-triple-press-check]]
+- id: err-button-triple-press-error
+  type: catch
+  x: 460
+  y: 480
+  config:
+    scope: selected nodes
+    nodes:
+    - err-button-triple-press-node
+  wires: [[err-button-triple-press-check]]
+- id: err-light-unknown-setting-check
+  type: function
+  x: 920
+  y: 560
+  config:
+    name: 'check: Light: unknown setting'
+    code:
+      $file: err/err-light-unknown-setting-check.py
+  wires: [[err-light-unknown-setting-light, err-report]]
+- id: err-light-unknown-setting-light
+  type: ui-light
+  x: 1150
+  y: 560
+  config:
+    name: 'Light: unknown setting'
+    group: Tests
+    label: 'Errors · Light: unknown setting'
+    property: ok
+  wires: []
+- id: err-light-unknown-setting-in
+  type: inject
+  x: 0
+  y: 560
+  config:
+    name: 'Light: unknown setting'
+    once: true
+    payload: '{"colour": "red"}'
+  wires: [[err-light-unknown-setting-node]]
+- id: err-light-unknown-setting-node
+  type: homekit-light
+  x: 230
+  y: 560
+  config:
+    name: 'Light: unknown setting'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-light-unknown-setting-done
+  type: complete
+  x: 460
+  y: 560
+  config:
+    nodes:
+    - err-light-unknown-setting-node
+  wires: [[err-light-unknown-setting-check]]
+- id: err-light-unknown-setting-error
+  type: catch
+  x: 460
+  y: 620
+  config:
+    scope: selected nodes
+    nodes:
+    - err-light-unknown-setting-node
+  wires: [[err-light-unknown-setting-check]]
+- id: err-light-colour-not-enabled-check
+  type: function
+  x: 920
+  y: 700
+  config:
+    name: 'check: Light: colour not enabled'
+    code:
+      $file: err/err-light-colour-not-enabled-check.py
+  wires: [[err-light-colour-not-enabled-light, err-report]]
+- id: err-light-colour-not-enabled-light
+  type: ui-light
+  x: 1150
+  y: 700
+  config:
+    name: 'Light: colour not enabled'
+    group: Tests
+    label: 'Errors · Light: colour not enabled'
+    property: ok
+  wires: []
+- id: err-light-colour-not-enabled-in
+  type: inject
+  x: 0
+  y: 700
+  config:
+    name: 'Light: colour not enabled'
+    once: true
+    payload: '{"hue": 120}'
+  wires: [[err-light-colour-not-enabled-node]]
+- id: err-light-colour-not-enabled-node
+  type: homekit-light
+  x: 230
+  y: 700
+  config:
+    name: 'Light: colour not enabled'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-light-colour-not-enabled-done
+  type: complete
+  x: 460
+  y: 700
+  config:
+    nodes:
+    - err-light-colour-not-enabled-node
+  wires: [[err-light-colour-not-enabled-check]]
+- id: err-light-colour-not-enabled-error
+  type: catch
+  x: 460
+  y: 760
+  config:
+    scope: selected nodes
+    nodes:
+    - err-light-colour-not-enabled-node
+  wires: [[err-light-colour-not-enabled-check]]
+- id: err-thermostat-mode-dry-check
+  type: function
+  x: 920
+  y: 840
+  config:
+    name: 'check: Thermostat: mode dry'
+    code:
+      $file: err/err-thermostat-mode-dry-check.py
+  wires: [[err-thermostat-mode-dry-light, err-report]]
+- id: err-thermostat-mode-dry-light
+  type: ui-light
+  x: 1150
+  y: 840
+  config:
+    name: 'Thermostat: mode dry'
+    group: Tests
+    label: 'Errors · Thermostat: mode dry'
+    property: ok
+  wires: []
+- id: err-thermostat-mode-dry-in
+  type: inject
+  x: 0
+  y: 840
+  config:
+    name: 'Thermostat: mode dry'
+    once: true
+    payload: '{"mode": "dry"}'
+  wires: [[err-thermostat-mode-dry-node]]
+- id: err-thermostat-mode-dry-node
+  type: homekit-thermostat
+  x: 230
+  y: 840
+  config:
+    name: 'Thermostat: mode dry'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-thermostat-mode-dry-done
+  type: complete
+  x: 460
+  y: 840
+  config:
+    nodes:
+    - err-thermostat-mode-dry-node
+  wires: [[err-thermostat-mode-dry-check]]
+- id: err-thermostat-mode-dry-error
+  type: catch
+  x: 460
+  y: 900
+  config:
+    scope: selected nodes
+    nodes:
+    - err-thermostat-mode-dry-node
+  wires: [[err-thermostat-mode-dry-check]]
+- id: err-garage-door-ajar-check
+  type: function
+  x: 920
+  y: 980
+  config:
+    name: 'check: Garage door: "ajar"'
+    code:
+      $file: err/err-garage-door-ajar-check.py
+  wires: [[err-garage-door-ajar-light, err-report]]
+- id: err-garage-door-ajar-light
+  type: ui-light
+  x: 1150
+  y: 980
+  config:
+    name: 'Garage door: "ajar"'
+    group: Tests
+    label: 'Errors · Garage door: "ajar"'
+    property: ok
+  wires: []
+- id: err-garage-door-ajar-in
+  type: inject
+  x: 0
+  y: 980
+  config:
+    name: 'Garage door: "ajar"'
+    once: true
+    payload: '"ajar"'
+  wires: [[err-garage-door-ajar-node]]
+- id: err-garage-door-ajar-node
+  type: homekit-garage-door
+  x: 230
+  y: 980
+  config:
+    name: 'Garage door: "ajar"'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-garage-door-ajar-done
+  type: complete
+  x: 460
+  y: 980
+  config:
+    nodes:
+    - err-garage-door-ajar-node
+  wires: [[err-garage-door-ajar-check]]
+- id: err-garage-door-ajar-error
+  type: catch
+  x: 460
+  y: 1040
+  config:
+    scope: selected nodes
+    nodes:
+    - err-garage-door-ajar-node
+  wires: [[err-garage-door-ajar-check]]
+- id: err-switch-unknown-characteristic-check
+  type: function
+  x: 920
+  y: 1120
+  config:
+    name: 'check: Switch: unknown characteristic'
+    code:
+      $file: err/err-switch-unknown-characteristic-check.py
+  wires: [[err-switch-unknown-characteristic-light, err-report]]
+- id: err-switch-unknown-characteristic-light
+  type: ui-light
+  x: 1150
+  y: 1120
+  config:
+    name: 'Switch: unknown characteristic'
+    group: Tests
+    label: 'Errors · Switch: unknown characteristic'
+    property: ok
+  wires: []
+- id: err-switch-unknown-characteristic-in
+  type: inject
+  x: 0
+  y: 1120
+  config:
+    name: 'Switch: unknown characteristic'
+    once: true
+    payload: '{"Brightness": 5}'
+  wires: [[err-switch-unknown-characteristic-node]]
+- id: err-switch-unknown-characteristic-node
+  type: homekit-switch
+  x: 230
+  y: 1120
+  config:
+    name: 'Switch: unknown characteristic'
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-switch-unknown-characteristic-done
+  type: complete
+  x: 460
+  y: 1120
+  config:
+    nodes:
+    - err-switch-unknown-characteristic-node
+  wires: [[err-switch-unknown-characteristic-check]]
+- id: err-switch-unknown-characteristic-error
+  type: catch
+  x: 460
+  y: 1180
+  config:
+    scope: selected nodes
+    nodes:
+    - err-switch-unknown-characteristic-node
+  wires: [[err-switch-unknown-characteristic-check]]
+- id: err-battery-without-the-option-check
+  type: function
+  x: 920
+  y: 1260
+  config:
+    name: 'check: Battery without the option'
+    code:
+      $file: err/err-battery-without-the-option-check.py
+  wires: [[err-battery-without-the-option-light, err-report]]
+- id: err-battery-without-the-option-light
+  type: ui-light
+  x: 1150
+  y: 1260
+  config:
+    name: Battery without the option
+    group: Tests
+    label: Errors · Battery without the option
+    property: ok
+  wires: []
+- id: err-battery-without-the-option-in
+  type: inject
+  x: 0
+  y: 1260
+  config:
+    name: Battery without the option
+    once: true
+    payload: '{"BatteryLevel": 5}'
+  wires: [[err-battery-without-the-option-node]]
+- id: err-battery-without-the-option-node
+  type: homekit-temperature
+  x: 230
+  y: 1260
+  config:
+    name: Battery without the option
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-battery-without-the-option-done
+  type: complete
+  x: 460
+  y: 1260
+  config:
+    nodes:
+    - err-battery-without-the-option-node
+  wires: [[err-battery-without-the-option-check]]
+- id: err-battery-without-the-option-error
+  type: catch
+  x: 460
+  y: 1320
+  config:
+    scope: selected nodes
+    nodes:
+    - err-battery-without-the-option-node
+  wires: [[err-battery-without-the-option-check]]
+- id: err-generic-unknown-service-check
+  type: function
+  x: 920
+  y: 1400
+  config:
+    name: 'check: Generic: unknown service'
+    code:
+      $file: err/err-generic-unknown-service-check.py
+  wires: [[err-generic-unknown-service-light, err-report]]
+- id: err-generic-unknown-service-light
+  type: ui-light
+  x: 1150
+  y: 1400
+  config:
+    name: 'Generic: unknown service'
+    group: Tests
+    label: 'Errors · Generic: unknown service'
+    property: ok
+  wires: []
+- id: err-generic-unknown-service-in
+  type: inject
+  x: 0
+  y: 1400
+  config:
+    name: 'Generic: unknown service'
+    once: true
+    payload: '{"On": true}'
+  wires: [[err-generic-unknown-service-node]]
+- id: err-generic-unknown-service-node
+  type: homekit-accessory
+  x: 230
+  y: 1400
+  config:
+    name: 'Generic: unknown service'
+    service: Teleporter
+  wires: [[]]
+  uses:
+    bridge: err-bridge
+- id: err-generic-unknown-service-done
+  type: complete
+  x: 460
+  y: 1400
+  config:
+    nodes:
+    - err-generic-unknown-service-node
+  wires: [[err-generic-unknown-service-check]]
+- id: err-generic-unknown-service-error
+  type: catch
+  x: 460
+  y: 1460
+  config:
+    scope: selected nodes
+    nodes:
+    - err-generic-unknown-service-node
+  wires: [[err-generic-unknown-service-check]]
+- id: err-without-a-bridge-check
+  type: function
+  x: 920
+  y: 1540
+  config:
+    name: 'check: Without a bridge'
+    code:
+      $file: err/err-without-a-bridge-check.py
+  wires: [[err-without-a-bridge-light, err-report]]
+- id: err-without-a-bridge-light
+  type: ui-light
+  x: 1150
+  y: 1540
+  config:
+    name: Without a bridge
+    group: Tests
+    label: Errors · Without a bridge
+    property: ok
+  wires: []
+- id: err-without-a-bridge-in
+  type: inject
+  x: 0
+  y: 1540
+  config:
+    name: Without a bridge
+    once: true
+    payload: 'true'
+  wires: [[err-without-a-bridge-node]]
+- id: err-without-a-bridge-node
+  type: homekit-switch
+  x: 230
+  y: 1540
+  config:
+    name: Without a bridge
+  wires: [[]]
+- id: err-without-a-bridge-done
+  type: complete
+  x: 460
+  y: 1540
+  config:
+    nodes:
+    - err-without-a-bridge-node
+  wires: [[err-without-a-bridge-check]]
+- id: err-without-a-bridge-error
+  type: catch
+  x: 460
+  y: 1600
+  config:
+    scope: selected nodes
+    nodes:
+    - err-without-a-bridge-node
+  wires: [[err-without-a-bridge-check]]

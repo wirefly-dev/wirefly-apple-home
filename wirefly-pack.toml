@@ -1,0 +1,23 @@
+# What Wirefly reads to install this pack: see "Make a pack" in Wirefly's documentation.
+[pack]
+name = "apple-home"
+title = "Apple Home"
+version = "0.2.0"
+description = "HomeKit bridge and accessories: see and control your flows from the Home app and Siri"
+license = "MIT"
+authors = ["X99"]
+homepage = "https://github.com/wirefly-dev/wirefly-apple-home"
+wirefly = ">=0.7"
+
+[python]
+package = "wirefly_apple_home"
+requires = ["HAP-python>=5.2,<6"]
+
+[nodes]
+files = ["homekit_bridge.py", "homekit_accessories.py"]
+
+[examples]
+flows = ["examples/apple-home.yaml"]
+
+[tests]
+flows = "examples/tests"

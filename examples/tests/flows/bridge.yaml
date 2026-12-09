@@ -1,0 +1,178 @@
+id: bridge
+label: Bridge
+nodes:
+- id: bridge-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Bridge
+    text: 'A test bridge, ''Wirefly tests'' on port 51836, code 031-45-154: it shows in the Home app while
+      the tests run (do not pair it). The checks ask it what the Home app asks before pairing.'
+  wires: []
+- id: bridge-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: apple-home-tests-results
+  wires: []
+- id: bridge-node
+  type: homekit-bridge
+  x: 0
+  y: -200
+  config:
+    name: Wirefly tests
+    port: 51836
+    setup_code: 031-45-154
+  wires: []
+- id: bridge-waits-for-pairing-with-its-code-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: Waits for pairing, with its code'
+    code:
+      $file: bridge/bridge-waits-for-pairing-with-its-code-check.py
+  wires: [[bridge-waits-for-pairing-with-its-code-light, bridge-report]]
+- id: bridge-waits-for-pairing-with-its-code-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: Waits for pairing, with its code
+    group: Tests
+    label: Bridge · Waits for pairing, with its code
+    property: ok
+  wires: []
+- id: bridge-status
+  type: status
+  x: 460
+  y: 0
+  config:
+    scope: selected nodes
+    nodes:
+    - bridge-node
+  wires: [[bridge-waits-for-pairing-with-its-code-check]]
+- id: bridge-answers-on-its-port-check
+  type: function
+  x: 920
+  y: 140
+  config:
+    name: 'check: Answers on its port'
+    code:
+      $file: bridge/bridge-answers-on-its-port-check.py
+  wires: [[bridge-answers-on-its-port-light, bridge-report]]
+- id: bridge-answers-on-its-port-light
+  type: ui-light
+  x: 1150
+  y: 140
+  config:
+    name: Answers on its port
+    group: Tests
+    label: Bridge · Answers on its port
+    property: ok
+  wires: []
+- id: bridge-ask-in
+  type: inject
+  x: 0
+  y: 140
+  config:
+    name: ask the bridge
+    once: true
+    payload: '""'
+  wires: [[bridge-ask]]
+- id: bridge-ask
+  type: function
+  x: 230
+  y: 140
+  config:
+    name: GET /accessories
+    code:
+      $file: bridge/bridge-ask.py
+  wires: [[bridge-answers-on-its-port-check]]
+- id: bridge-found-on-the-network-check
+  type: function
+  x: 920
+  y: 280
+  config:
+    name: 'check: Found on the network'
+    code:
+      $file: bridge/bridge-found-on-the-network-check.py
+  wires: [[bridge-found-on-the-network-light, bridge-report]]
+- id: bridge-found-on-the-network-light
+  type: ui-light
+  x: 1150
+  y: 280
+  config:
+    name: Found on the network
+    group: Tests
+    label: Bridge · Found on the network
+    property: ok
+  wires: []
+- id: bridge-look-in
+  type: inject
+  x: 0
+  y: 280
+  config:
+    name: look for it
+    once: true
+    payload: '""'
+  wires: [[bridge-look]]
+- id: bridge-look
+  type: function
+  x: 230
+  y: 280
+  config:
+    name: mDNS _hap._tcp
+    code:
+      $file: bridge/bridge-look.py
+  wires: [[bridge-found-on-the-network-check]]
+- id: bridge-two-bridges-on-one-port-check
+  type: function
+  x: 920
+  y: 420
+  config:
+    name: 'check: Two bridges on one port'
+    code:
+      $file: bridge/bridge-two-bridges-on-one-port-check.py
+  wires: [[bridge-two-bridges-on-one-port-light, bridge-report]]
+- id: bridge-two-bridges-on-one-port-light
+  type: ui-light
+  x: 1150
+  y: 420
+  config:
+    name: Two bridges on one port
+    group: Tests
+    label: Bridge · Two bridges on one port
+    property: ok
+  wires: []
+- id: bridge-twin-a
+  type: homekit-bridge
+  x: 0
+  y: 420
+  config:
+    name: Twin A
+    port: 51837
+    setup_code: 031-45-154
+  wires: []
+- id: bridge-twin-b
+  type: homekit-bridge
+  x: 0
+  y: 480
+  config:
+    name: Twin B
+    port: 51837
+    setup_code: 031-45-154
+  wires: []
+- id: bridge-twin-status
+  type: status
+  x: 460
+  y: 420
+  config:
+    scope: selected nodes
+    nodes:
+    - bridge-twin-a
+    - bridge-twin-b
+  wires: [[bridge-two-bridges-on-one-port-check]]

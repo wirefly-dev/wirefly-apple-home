@@ -1,0 +1,6 @@
+name: apple-home-tests
+flows:
+- summary
+- bridge
+- acc
+- err

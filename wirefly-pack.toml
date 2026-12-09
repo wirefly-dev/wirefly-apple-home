@@ -2,7 +2,7 @@
 [pack]
 name = "apple-home"
 title = "Apple Home"
-version = "0.2.0"
+version = "0.2.1"
 description = "HomeKit bridge and accessories: see and control your flows from the Home app and Siri"
 license = "MIT"
 authors = ["X99"]

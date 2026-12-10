@@ -1,0 +1,28 @@
+# Wirefly for Apple Home (HomeKit), from its published image, with a Mosquitto broker.
+#   docker compose up -d   → http://localhost:1890, then install this pack from Manage palette
+#
+# Both run on the host network: the Home app finds the bridge through mDNS, which Docker's bridge
+# network does not carry.
+services:
+  wirefly:
+    image: ghcr.io/wirefly-dev/wirefly:latest
+    network_mode: host
+    environment:
+      MQTT_BROKER: localhost:1883
+    volumes:
+      - wirefly-data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    network_mode: host
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    restart: unless-stopped
+
+volumes:
+  wirefly-data:
+  mosquitto-data:

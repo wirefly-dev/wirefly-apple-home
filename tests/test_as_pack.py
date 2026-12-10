@@ -9,16 +9,30 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-
 from wirefly.registry import default_registry
 from wirefly.server import create_app
 
 REPO = Path(__file__).resolve().parent.parent
 TYPES = {
-    "homekit-bridge", "homekit-switch", "homekit-outlet", "homekit-button", "homekit-temperature", "homekit-humidity",
-    "homekit-light-level", "homekit-motion", "homekit-occupancy", "homekit-contact", "homekit-leak", "homekit-smoke",
-    "homekit-light", "homekit-window-covering", "homekit-thermostat", "homekit-lock", "homekit-garage-door",
-    "homekit-fan", "homekit-accessory",
+    "homekit-bridge",
+    "homekit-switch",
+    "homekit-outlet",
+    "homekit-button",
+    "homekit-temperature",
+    "homekit-humidity",
+    "homekit-light-level",
+    "homekit-motion",
+    "homekit-occupancy",
+    "homekit-contact",
+    "homekit-leak",
+    "homekit-smoke",
+    "homekit-light",
+    "homekit-window-covering",
+    "homekit-thermostat",
+    "homekit-lock",
+    "homekit-garage-door",
+    "homekit-fan",
+    "homekit-accessory",
 }
 
 pytestmark = [
@@ -31,12 +45,20 @@ pytestmark = [
 def as_on_a_server(monkeypatch):
     """A Wirefly server does not have this repository on its path (pytest puts it there for the tests)."""
     monkeypatch.setattr(sys, "path", [p for p in sys.path if Path(p or ".").resolve() != REPO])
-    for name in [m for m in sys.modules if m.split(".")[0] in ("wirefly_apple_home", "homekit_bridge", "homekit_accessories")]:
+    for name in [
+        m for m in sys.modules if m.split(".")[0] in ("wirefly_apple_home", "homekit_bridge", "homekit_accessories")
+    ]:
         monkeypatch.delitem(sys.modules, name)
 
 
 def test_installs_as_a_pack(tmp_path, as_on_a_server) -> None:
-    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
     project = tmp_path / "project"
     project.mkdir()
     before = list(sys.path)
@@ -50,10 +72,24 @@ def test_installs_as_a_pack(tmp_path, as_on_a_server) -> None:
             assert p["name"] == "apple-home" and p["manifest"]["pack"]["title"] == "Apple Home"
             assert p["requirements"] == ["HAP-python<6,>=5.2"]
             assert p["package"] == "wirefly_apple_home"
-            assert sorted(f["file"] for f in p["files"]) == ["homekit_accessories.py", "homekit_bridge.py"]
+            assert sorted(f["file"] for f in p["files"]) == [
+                "homekit_accessories.py",
+                "homekit_bridge.py",
+            ]
             states = {c["id"]: c["state"] for c in p["checks"]}
             assert [k for k, v in states.items() if v not in ("ok", "warning")] == []
-            assert {"manifest", "name", "wirefly", "platform", "links", "nodes", "package", "requires", "examples", "tests"} <= set(states)
+            assert {
+                "manifest",
+                "name",
+                "wirefly",
+                "platform",
+                "links",
+                "nodes",
+                "package",
+                "requires",
+                "examples",
+                "tests",
+            } <= set(states)
             assert client.post("/api/palette/install/git", json={"token": p["token"]}).status_code == 200
             types = {t["type"]: t for t in client.get("/api/node-types").json()}
             assert TYPES <= set(types)

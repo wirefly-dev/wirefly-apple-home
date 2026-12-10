@@ -5,11 +5,10 @@ from __future__ import annotations
 import asyncio
 
 import pytest
-
-import homekit_accessories as hk
+from conftest import char
 from wirefly.testing import NodeHarness
 
-from conftest import char
+import homekit_accessories as hk
 
 # (class, simple input, characteristic, value in HAP)
 SIMPLE = [
@@ -41,7 +40,6 @@ async def test_simple_input_sets_home(wire, cls, payload, name, value) -> None:
 @pytest.mark.parametrize("press, event", [("single", 0), ("double", 1), ("long", 2)])
 async def test_button_sends_a_press_event(wire, monkeypatch, press, event) -> None:
     h = await wire(hk.Button)
-    c = char(h, "ProgrammableSwitchEvent")
     seen = []
     monkeypatch.setattr(h.node.acc, "publish", lambda value, char, *_a, **_k: seen.append(value))
     await h.input({"payload": press})
@@ -50,7 +48,19 @@ async def test_button_sends_a_press_event(wire, monkeypatch, press, event) -> No
 
 
 def test_every_node_is_a_home_accessory() -> None:
-    for cls in (hk.Switch, hk.Outlet, hk.Temperature, hk.Humidity, hk.LightLevel, hk.Motion, hk.Occupancy, hk.Contact, hk.Leak, hk.Smoke, hk.Button):
+    for cls in (
+        hk.Switch,
+        hk.Outlet,
+        hk.Temperature,
+        hk.Humidity,
+        hk.LightLevel,
+        hk.Motion,
+        hk.Occupancy,
+        hk.Contact,
+        hk.Leak,
+        hk.Smoke,
+        hk.Button,
+    ):
         d = cls.describe()
         assert d["type"].startswith("homekit-") and d["category"] == "home"
         assert cls.uses == {"bridge": "homekit"}
@@ -76,7 +86,15 @@ async def test_home_write_comes_out(wire, cls, write, payload) -> None:
 
 async def test_dict_sets_characteristics_by_name(wire) -> None:
     h = await wire(hk.Temperature, {"battery": True})
-    await h.input({"payload": {"CurrentTemperature": 19, "BatteryLevel": 40, "StatusLowBattery": 1}})
+    await h.input(
+        {
+            "payload": {
+                "CurrentTemperature": 19,
+                "BatteryLevel": 40,
+                "StatusLowBattery": 1,
+            }
+        }
+    )
     assert char(h, "CurrentTemperature").value == 19
     assert char(h, "BatteryLevel", "BatteryService").value == 40
 
@@ -86,13 +104,37 @@ async def test_dict_sets_characteristics_by_name(wire) -> None:
     [
         (hk.Temperature, "warm", "number"),
         (hk.Switch, "maybe", "true or false"),
-        (hk.Button, "triple", "^expected single, double or long, got 'triple'$"),  # the choices once
+        (
+            hk.Button,
+            "triple",
+            "^expected single, double or long, got 'triple'$",
+        ),  # the choices once
         (hk.Switch, {"Nope": 1}, "^unknown characteristic Nope for Switch$"),
-        (hk.Switch, {"Brightness": 5}, "^unknown characteristic Brightness for Switch$"),  # not "expected true or false"
-        (hk.Light, {"On": True, "Hue": 3}, "^unknown characteristic Hue for Lightbulb$"),  # colour option off
-        (hk.Thermostat, {"current": 20, "Nope": 1}, "Nope: not a setting"),  # friendly keys: the node's own message
-        (hk.Temperature, {"BatteryLevel": 3}, r"^unknown characteristic BatteryLevel for TemperatureSensor \(turn on the Battery option\)$"),
-        (hk.Temperature, {"StatusLowBattery": 1, "Foo": 2}, "^unknown characteristic StatusLowBattery, Foo for TemperatureSensor \\(turn"),
+        (
+            hk.Switch,
+            {"Brightness": 5},
+            "^unknown characteristic Brightness for Switch$",
+        ),  # not "expected true or false"
+        (
+            hk.Light,
+            {"On": True, "Hue": 3},
+            "^unknown characteristic Hue for Lightbulb$",
+        ),  # colour option off
+        (
+            hk.Thermostat,
+            {"current": 20, "Nope": 1},
+            "Nope: not a setting",
+        ),  # friendly keys: the node's own message
+        (
+            hk.Temperature,
+            {"BatteryLevel": 3},
+            r"^unknown characteristic BatteryLevel for TemperatureSensor \(turn on the Battery option\)$",
+        ),
+        (
+            hk.Temperature,
+            {"StatusLowBattery": 1, "Foo": 2},
+            "^unknown characteristic StatusLowBattery, Foo for TemperatureSensor \\(turn",
+        ),
     ],
 )
 async def test_bad_input_is_an_error_and_changes_nothing(wire, cls, payload, match) -> None:
@@ -141,8 +183,22 @@ async def test_light_simple_and_dict(wire) -> None:
     h = await wire(hk.Light, {"brightness": True, "color_temperature": True, "color": True})
     await h.input({"payload": True})
     assert char(h, "On").value is True
-    await h.input({"payload": {"on": False, "brightness": 40, "color_temperature": 300, "hue": 120, "saturation": 50}})
-    assert (char(h, "On").value, char(h, "Brightness").value, char(h, "ColorTemperature").value) == (False, 40, 300)
+    await h.input(
+        {
+            "payload": {
+                "on": False,
+                "brightness": 40,
+                "color_temperature": 300,
+                "hue": 120,
+                "saturation": 50,
+            }
+        }
+    )
+    assert (
+        char(h, "On").value,
+        char(h, "Brightness").value,
+        char(h, "ColorTemperature").value,
+    ) == (False, 40, 300)
     assert (char(h, "Hue").value, char(h, "Saturation").value) == (120, 50)
     msg = await home_writes(h, "Brightness", 75)
     assert msg["payload"] == {"brightness": 75} and msg["characteristic"] == "Brightness"
@@ -160,7 +216,11 @@ async def test_light_without_colour_refuses_hue(wire) -> None:
 async def test_window_covering(wire) -> None:
     h = await wire(hk.WindowCovering)
     await h.input({"payload": 30})
-    assert (char(h, "CurrentPosition").value, char(h, "TargetPosition").value, char(h, "PositionState").value) == (30, 30, 2)
+    assert (
+        char(h, "CurrentPosition").value,
+        char(h, "TargetPosition").value,
+        char(h, "PositionState").value,
+    ) == (30, 30, 2)
     assert (await home_writes(h, "TargetPosition", 80))["payload"] == 80
 
 
@@ -180,16 +240,25 @@ async def test_thermostat(wire) -> None:
 async def test_lock(wire) -> None:
     h = await wire(hk.Lock)
     await h.input({"payload": True})
-    assert (char(h, "LockCurrentState").value, char(h, "LockTargetState").value) == (1, 1)
+    assert (char(h, "LockCurrentState").value, char(h, "LockTargetState").value) == (
+        1,
+        1,
+    )
     assert (await home_writes(h, "LockTargetState", 0))["payload"] is False
 
 
 async def test_garage_door(wire) -> None:
     h = await wire(hk.GarageDoor)
     await h.input({"payload": "open"})
-    assert (char(h, "CurrentDoorState").value, char(h, "TargetDoorState").value) == (0, 0)
+    assert (char(h, "CurrentDoorState").value, char(h, "TargetDoorState").value) == (
+        0,
+        0,
+    )
     await h.input({"payload": "closing"})
-    assert (char(h, "CurrentDoorState").value, char(h, "TargetDoorState").value) == (3, 1)
+    assert (char(h, "CurrentDoorState").value, char(h, "TargetDoorState").value) == (
+        3,
+        1,
+    )
     assert (await home_writes(h, "TargetDoorState", 0))["payload"] == "open"
     with pytest.raises(ValueError, match="open, closed"):
         await h.node.on_message({"payload": "ajar"}, h.node.send)
@@ -206,7 +275,13 @@ async def test_fan(wire) -> None:
 
 
 async def test_generic_accessory(wire) -> None:
-    h = await wire(hk.AnyAccessory, {"service": "AirPurifier", "characteristics": "RotationSpeed, LockPhysicalControls"})
+    h = await wire(
+        hk.AnyAccessory,
+        {
+            "service": "AirPurifier",
+            "characteristics": "RotationSpeed, LockPhysicalControls",
+        },
+    )
     await h.input({"payload": {"Active": 1, "RotationSpeed": 20}})
     assert char(h, "RotationSpeed").value == 20
     msg = await home_writes(h, "Active", 0)

@@ -17,10 +17,9 @@ async def host(tmp_path):
 
 # ---- a started bridge node, and accessory nodes wired to it
 
-import asyncio  # noqa: E402
-import socket  # noqa: E402
+import socket
 
-from wirefly.testing import NodeHarness  # noqa: E402
+from wirefly.testing import NodeHarness
 
 
 def free_port() -> int:

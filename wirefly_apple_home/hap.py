@@ -113,7 +113,13 @@ class BridgeHost:
         aids = data.get("aids") if isinstance(data, dict) else None
         self.aids = {str(k): int(v) for k, v in aids.items()} if isinstance(aids, dict) else {}
         stored_next = data.get("next_aid") if isinstance(data, dict) else None
-        self.next_aid = max([stored_next if isinstance(stored_next, int) else 2, 2, *(a + 1 for a in self.aids.values())])
+        self.next_aid = max(
+            [
+                stored_next if isinstance(stored_next, int) else 2,
+                2,
+                *(a + 1 for a in self.aids.values()),
+            ]
+        )
         stored = data.get("pincode") if isinstance(data, dict) else None
         self.pincode = self._wanted_pincode or (stored if isinstance(stored, str) and PINCODE_RE.match(stored) else "")
         if not self.pincode:
@@ -125,7 +131,16 @@ class BridgeHost:
         tmp.unlink(missing_ok=True)
         fd = os.open(tmp, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600)  # private from the first byte: it holds the code
         with os.fdopen(fd, "w") as f:
-            f.write(json.dumps({"pincode": self.pincode, "aids": self.aids, "next_aid": self.next_aid}, indent=1))
+            f.write(
+                json.dumps(
+                    {
+                        "pincode": self.pincode,
+                        "aids": self.aids,
+                        "next_aid": self.next_aid,
+                    },
+                    indent=1,
+                )
+            )
         tmp.replace(self.ids_file)
 
     # ---- life
@@ -164,7 +179,7 @@ class BridgeHost:
             self._save_ids()
         try:
             await self.driver.async_start()
-        except Exception as exc:  # noqa: BLE001 - shown under the node
+        except Exception as exc:
             await self._cleanup_failed_start()
             if isinstance(exc, OSError) and exc.errno == errno.EADDRINUSE:
                 text = f"port {self.port} in use"

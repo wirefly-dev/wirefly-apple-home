@@ -7,10 +7,10 @@ import json
 import socket
 
 import pytest
-
-import homekit_bridge
 from wirefly.fields import validate_config
 from wirefly.testing import NodeHarness
+
+import homekit_bridge
 from homekit_bridge import HomeKitBridge
 
 
@@ -36,7 +36,11 @@ async def wait_for(pred, timeout: float = 3.0) -> None:
 
 def test_describes_as_a_home_server() -> None:
     d = HomeKitBridge.describe()
-    assert (d["type"], d["category"], d["provides"]) == ("homekit-bridge", "home", "homekit")
+    assert (d["type"], d["category"], d["provides"]) == (
+        "homekit-bridge",
+        "home",
+        "homekit",
+    )
 
 
 async def test_start_shows_the_setup_code_and_keeps_it() -> None:

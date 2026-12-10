@@ -10,12 +10,12 @@ from __future__ import annotations
 
 from typing import Any, ClassVar
 
-from wirefly.node import Field, Msg, Node, SendFn
 from pyhap.accessory import Accessory
 from pyhap.accessory_driver import AccessoryDriver
 from pyhap.characteristic import HAP_FORMAT_BOOL, HAP_FORMAT_NUMERICS, HAP_FORMAT_STRING
 from pyhap.const import CATEGORY_OTHER
 from pyhap.service import Service
+from wirefly.node import Field, Msg, Node, SendFn
 
 NO_BRIDGE = "connect a HomeKit bridge"
 BATTERY = "BatteryService"
@@ -38,7 +38,7 @@ def as_bool(value: Any) -> bool:
 def as_number(value: Any) -> float:
     """A number, or a string holding one. ValueError otherwise."""
     if isinstance(value, bool):
-        raise ValueError(f"expected a number, got {value!r}")
+        raise ValueError(f"expected a number, got {value!r}")  # noqa: TRY004 — a bad payload, reported like the others
     if isinstance(value, int | float):
         return value
     if isinstance(value, str):
@@ -52,7 +52,7 @@ def as_number(value: Any) -> float:
 def friendly(payload: Any, keys: dict[str, str], what: str) -> dict[str, Any]:
     """A dict of friendly keys (`{"on": true, "brightness": 40}`) → characteristic names. ValueError on others."""
     if not isinstance(payload, dict):
-        raise ValueError(f"expected {what}, got {payload!r}")
+        raise ValueError(f"expected {what}, got {payload!r}")  # noqa: TRY004 — a bad payload, reported like the others
     unknown = [str(k) for k in payload if k not in keys]
     if unknown:
         raise ValueError(f"{', '.join(unknown)}: not a setting of this accessory (it takes {', '.join(keys)})")
@@ -102,7 +102,9 @@ class AccessoryNode(Node):
         """The simple payload of a flow → characteristic values."""
         if isinstance(payload, dict):
             unknown = [k for k in payload if self._char(k) is None]
-            raise ValueError(f"unknown characteristic {', '.join(map(str, unknown))} for {self.service_name()}")
+            raise ValueError(  # noqa: TRY004
+                f"unknown characteristic {', '.join(map(str, unknown))} for {self.service_name()}"
+            )
         raise ValueError(f"expected a dict of characteristics, got {payload!r}")
 
     def to_payload(self, char: str, value: Any) -> Any:
@@ -136,7 +138,11 @@ class AccessoryNode(Node):
     def _build(self, driver: AccessoryDriver, aid: int) -> Accessory:
         acc = Accessory(driver, self.config.name or self.label, aid=aid)
         acc.category = self.hap_category
-        acc.set_info_service(manufacturer=self.config.manufacturer, model=self.config.model or self.label, serial_number=self.id)
+        acc.set_info_service(
+            manufacturer=self.config.manufacturer,
+            model=self.config.model or self.label,
+            serial_number=self.id,
+        )
         service = acc.add_preload_service(self.service_name(), chars=self.optional_chars() or None)
         self.setup(service)
         if self.config.battery:
@@ -149,7 +155,7 @@ class AccessoryNode(Node):
                     char.setter_callback = self._writer(char.display_name)
         return acc
 
-    def _writer(self, name: str):  # noqa: ANN202
+    def _writer(self, name: str):
         def written(value: Any) -> None:  # called by HAP-python, on the event loop
             msg = self.new_message(
                 payload=self.to_payload(name, value),
@@ -185,13 +191,18 @@ class AccessoryNode(Node):
             # HomeKit characteristic names (friendly keys are lower case): say which ones the accessory lacks
             unknown = [k for k in payload if self._char(k) is None]
             if unknown:
-                hint = " (turn on the Battery option)" if set(unknown) & BATTERY_CHARS and not self.config.battery else ""
+                hint = (
+                    " (turn on the Battery option)" if set(unknown) & BATTERY_CHARS and not self.config.battery else ""
+                )
                 raise ValueError(f"unknown characteristic {', '.join(unknown)} for {self.service_name()}{hint}")
             values = payload
         else:
             values = self.to_chars(payload)
         checked = []
-        for name, value in values.items():  # every value is checked before any is set: all or nothing
+        for (
+            name,
+            value,
+        ) in values.items():  # every value is checked before any is set: all or nothing
             char = self._char(name)
             if char is None:
                 raise ValueError(f"unknown characteristic {name} for {self.service_name()}")

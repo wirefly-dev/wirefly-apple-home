@@ -63,7 +63,12 @@ class HomeKitBridge(Server):
             regex=r"(\d{3}-\d{2}-\d{3})?",
             hint="123-45-678, or empty: made up once and kept",
         )
-        address: str = Field(default="", title="Address", check="ipv4", hint="empty: chosen automatically")
+        address: str = Field(
+            default="",
+            title="Address",
+            check="ipv4",
+            hint="empty: chosen automatically",
+        )
 
     host: BridgeHost | None = None
 

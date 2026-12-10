@@ -17,12 +17,12 @@ from pathlib import Path
 
 import pytest
 import uvicorn
-
-import homekit_accessories
-import homekit_bridge
 from wirefly.registry import default_registry
 from wirefly.server import create_app
 from wirefly.studio.worker import node_classes
+
+import homekit_accessories
+import homekit_bridge
 
 PROJECT = Path(__file__).resolve().parent.parent / "examples" / "tests"
 TIMEOUT = 60.0

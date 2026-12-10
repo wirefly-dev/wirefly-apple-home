@@ -20,7 +20,13 @@ from pyhap.const import (
 from pyhap.loader import get_loader
 from wirefly.node import Field
 
-from wirefly_apple_home.accessory import AccessoryNode, as_bool, as_choice, as_number, friendly
+from wirefly_apple_home.accessory import (
+    AccessoryNode,
+    as_bool,
+    as_choice,
+    as_number,
+    friendly,
+)
 
 COMMON = """
 ### Configuration
@@ -114,8 +120,10 @@ class Temperature(AccessoryNode):
     hap_category = CATEGORY_SENSOR
     __doc__ = _sensor_help("A temperature sensor in the Home app.", "the temperature in °C (−50 to 100).")
 
-    def setup(self, service) -> None:  # noqa: ANN001
-        service.get_characteristic("CurrentTemperature").override_properties({"minValue": -50, "maxValue": 100, "minStep": 0.1})
+    def setup(self, service) -> None:
+        service.get_characteristic("CurrentTemperature").override_properties(
+            {"minValue": -50, "maxValue": 100, "minStep": 0.1}
+        )
 
     def to_chars(self, payload: Any) -> dict[str, Any]:
         return {"CurrentTemperature": as_number(payload)}
@@ -139,7 +147,10 @@ class LightLevel(AccessoryNode):
     icon = "sun"
     service = "LightSensor"
     hap_category = CATEGORY_SENSOR
-    __doc__ = _sensor_help("A light sensor in the Home app.", "the illuminance in lux (0 is shown as 0.0001, HomeKit's minimum).")
+    __doc__ = _sensor_help(
+        "A light sensor in the Home app.",
+        "the illuminance in lux (0 is shown as 0.0001, HomeKit's minimum).",
+    )
 
     def to_chars(self, payload: Any) -> dict[str, Any]:
         return {"CurrentAmbientLightLevel": max(as_number(payload), 0.0001)}
@@ -164,7 +175,10 @@ class Motion(_Detector):
     hap_category = CATEGORY_SENSOR
     char = "MotionDetected"
     as_int = False
-    __doc__ = _sensor_help("A motion sensor in the Home app.", "`true` when motion is detected, `false` otherwise.")
+    __doc__ = _sensor_help(
+        "A motion sensor in the Home app.",
+        "`true` when motion is detected, `false` otherwise.",
+    )
 
 
 class Occupancy(_Detector):
@@ -174,7 +188,10 @@ class Occupancy(_Detector):
     service = "OccupancySensor"
     hap_category = CATEGORY_SENSOR
     char = "OccupancyDetected"
-    __doc__ = _sensor_help("An occupancy sensor in the Home app.", "`true` when someone is there, `false` otherwise.")
+    __doc__ = _sensor_help(
+        "An occupancy sensor in the Home app.",
+        "`true` when someone is there, `false` otherwise.",
+    )
 
 
 class Contact(AccessoryNode):
@@ -183,7 +200,10 @@ class Contact(AccessoryNode):
     icon = "door-closed"
     service = "ContactSensor"
     hap_category = CATEGORY_SENSOR
-    __doc__ = _sensor_help("A door or window contact in the Home app.", "`true` when closed, `false` when open.")
+    __doc__ = _sensor_help(
+        "A door or window contact in the Home app.",
+        "`true` when closed, `false` when open.",
+    )
 
     def to_chars(self, payload: Any) -> dict[str, Any]:
         return {"ContactSensorState": 0 if as_bool(payload) else 1}
@@ -196,7 +216,10 @@ class Leak(_Detector):
     service = "LeakSensor"
     hap_category = CATEGORY_SENSOR
     char = "LeakDetected"
-    __doc__ = _sensor_help("A water leak sensor in the Home app.", "`true` when a leak is detected, `false` otherwise.")
+    __doc__ = _sensor_help(
+        "A water leak sensor in the Home app.",
+        "`true` when a leak is detected, `false` otherwise.",
+    )
 
 
 class Smoke(_Detector):
@@ -206,8 +229,10 @@ class Smoke(_Detector):
     service = "SmokeSensor"
     hap_category = CATEGORY_SENSOR
     char = "SmokeDetected"
-    __doc__ = _sensor_help("A smoke detector in the Home app.", "`true` when smoke is detected, `false` otherwise.")
-
+    __doc__ = _sensor_help(
+        "A smoke detector in the Home app.",
+        "`true` when smoke is detected, `false` otherwise.",
+    )
 
 
 # ---------------------------------------------------------------- with a state
@@ -219,7 +244,13 @@ class Light(AccessoryNode):
     icon = "lightbulb"
     service = "Lightbulb"
     hap_category = CATEGORY_LIGHTBULB
-    KEYS = {"on": "On", "brightness": "Brightness", "color_temperature": "ColorTemperature", "hue": "Hue", "saturation": "Saturation"}  # noqa: RUF012
+    KEYS = {  # noqa: RUF012
+        "on": "On",
+        "brightness": "Brightness",
+        "color_temperature": "ColorTemperature",
+        "hue": "Hue",
+        "saturation": "Saturation",
+    }
     __doc__ = f"""A light in the Home app, with brightness and colour as options.
 
 ### Input
@@ -276,7 +307,11 @@ The position asked in the Home app, 0–100. Move the covering, then send its ne
 
     def to_chars(self, payload: Any) -> dict[str, Any]:
         position = as_number(payload)
-        return {"CurrentPosition": position, "TargetPosition": position, "PositionState": 2}
+        return {
+            "CurrentPosition": position,
+            "TargetPosition": position,
+            "PositionState": 2,
+        }
 
 
 class Thermostat(AccessoryNode):
@@ -299,7 +334,15 @@ A change made in the Home app: `{{"target": 22.5}}` or `{{"mode": "auto"}}`.
     def to_chars(self, payload: Any) -> dict[str, Any]:
         if not isinstance(payload, dict):
             return {"CurrentTemperature": as_number(payload)}
-        out = friendly(payload, {"current": "CurrentTemperature", "target": "TargetTemperature", "mode": "mode"}, "a dict")
+        out = friendly(
+            payload,
+            {
+                "current": "CurrentTemperature",
+                "target": "TargetTemperature",
+                "mode": "mode",
+            },
+            "a dict",
+        )
         if "mode" in out:
             mode = as_choice(out.pop("mode"), self.MODES)
             out["TargetHeatingCoolingState"] = mode
@@ -415,7 +458,12 @@ A change made in the Home app: `{{"<Characteristic>": value}}`.
 
     class Config(AccessoryNode.Config):
         service: str = Field(default="Switch", title="Service", check="required", max_length=64)
-        characteristics: str = Field(default="", title="Characteristics", max_length=500, hint="comma-separated, e.g. RotationSpeed, Name")
+        characteristics: str = Field(
+            default="",
+            title="Characteristics",
+            max_length=500,
+            hint="comma-separated, e.g. RotationSpeed, Name",
+        )
 
     def service_name(self) -> str:
         return self.config.service.strip()
@@ -441,6 +489,22 @@ A change made in the Home app: `{{"<Characteristic>": value}}`.
 
 
 __all__ = [
-    "AnyAccessory", "Button", "Contact", "Fan", "GarageDoor", "Humidity", "Leak", "Light", "LightLevel", "Lock",
-    "Motion", "Occupancy", "Outlet", "Smoke", "Switch", "Temperature", "Thermostat", "WindowCovering",
+    "AnyAccessory",
+    "Button",
+    "Contact",
+    "Fan",
+    "GarageDoor",
+    "Humidity",
+    "Leak",
+    "Light",
+    "LightLevel",
+    "Lock",
+    "Motion",
+    "Occupancy",
+    "Outlet",
+    "Smoke",
+    "Switch",
+    "Temperature",
+    "Thermostat",
+    "WindowCovering",
 ]

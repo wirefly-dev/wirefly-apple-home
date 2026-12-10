@@ -169,7 +169,16 @@ async def test_port_in_use_status(tmp_path) -> None:
     port = free_port()
     seen = []
     a = BridgeHost("A", tmp_path / "a", "b1", port, None, advertise=False, settle=0)
-    b = BridgeHost("B", tmp_path / "b", "b1", port, None, advertise=False, settle=0, on_status=lambda c, t: seen.append((c, t)))
+    b = BridgeHost(
+        "B",
+        tmp_path / "b",
+        "b1",
+        port,
+        None,
+        advertise=False,
+        settle=0,
+        on_status=lambda c, t: seen.append((c, t)),
+    )
     await a.start()
     await wait_for(lambda: a.started)
     await b.start()
@@ -181,7 +190,16 @@ async def test_port_in_use_status(tmp_path) -> None:
 
 async def test_status_says_code_until_paired(tmp_path) -> None:
     seen = []
-    h = BridgeHost("T", tmp_path, "b1", 0, None, advertise=False, settle=0, on_status=lambda c, t: seen.append((c, t)))
+    h = BridgeHost(
+        "T",
+        tmp_path,
+        "b1",
+        0,
+        None,
+        advertise=False,
+        settle=0,
+        on_status=lambda c, t: seen.append((c, t)),
+    )
     await h.start()
     await wait_for(lambda: h.started)
     assert seen[-1] == ("yellow", f"not paired — code {h.pincode}")
@@ -216,7 +234,10 @@ async def test_rename_on_redeploy_reaches_home(host) -> None:
     host.detach("n1")
     acc = host.attach("n1", named("New", "X2"))
     info = acc.get_service("AccessoryInformation")
-    assert (info.get_characteristic("Name").value, info.get_characteristic("Model").value) == ("New", "X2")
+    assert (
+        info.get_characteristic("Name").value,
+        info.get_characteristic("Model").value,
+    ) == ("New", "X2")
 
 
 async def test_reordered_characteristics_change_config(host, monkeypatch) -> None:
@@ -238,7 +259,16 @@ async def test_failed_start_frees_the_port(tmp_path, monkeypatch) -> None:
     port = free_port()
     seen = []
     monkeypatch.setattr(driver_module, "AsyncZeroconf", broken)
-    a = BridgeHost("A", tmp_path / "a", "b1", port, None, advertise=True, settle=0, on_status=lambda c, t: seen.append((c, t)))
+    a = BridgeHost(
+        "A",
+        tmp_path / "a",
+        "b1",
+        port,
+        None,
+        advertise=True,
+        settle=0,
+        on_status=lambda c, t: seen.append((c, t)),
+    )
     await a.start()
     await wait_for(lambda: seen and seen[-1][0] == "red")
     await a.stop()

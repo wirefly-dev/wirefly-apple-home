@@ -32,28 +32,148 @@ rooms, names and automations survive restarts and redeploys.
 
 ## Nodes
 
-| Node | In (`msg.payload`) | Out (a change made in Home) |
-| ---- | ------------------ | --------------------------- |
-| HomeKit bridge | — (server node: name, port 51826, setup code, address) | — |
-| Switch, Outlet | `true` / `false` (`on`/`off`, `1`/`0`) | `true` / `false` |
-| Light | `true` / `false`, or `{on, brightness, color_temperature, hue, saturation}` | `{brightness: 75}`… |
-| Button | `"single"` / `"double"` / `"long"` → runs the Home automations of that press | — |
-| Temperature | °C | — |
-| Humidity | % | — |
-| Light level | lux | — |
-| Motion, Occupancy, Leak, Smoke | `true` / `false` (detected) | — |
-| Contact | `true` closed / `false` open | — |
-| Window covering | position 0–100 | the position asked |
-| Thermostat | °C, or `{current, target, mode}` (`off`/`heat`/`cool`/`auto`) | `{target}` / `{mode}` |
-| Lock | `true` locked / `false` | `true` lock / `false` unlock |
-| Garage door | `open` / `closed` / `opening` / `closing` / `stopped` | `"open"` / `"closed"` |
-| Fan | `true` / `false`, or `{on, speed}` | `{on}` / `{speed}` |
-| HomeKit accessory | `{"<Characteristic>": value}` for any HomeKit service | `{"<Characteristic>": value}` |
+Each accessory node is one accessory in the Home app: wire its **bridge** port (top) to a HomeKit bridge node.
+The flow tells the Home app the accessory's state through `msg.payload`. When something changes in the Home app
+(a tap, Siri, an automation), the node sends it on: `msg.payload`, with `msg.characteristic` (the HomeKit
+name), `msg.value` (the raw HomeKit value) and `msg.source = "homekit"`. What the flow sends in never comes
+back out. Sensors only show a state: they have no output.
 
-Every accessory node also takes a dict of its HomeKit characteristic names (`{"On": true}` on a switch), and has
-**Manufacturer**, **Model** and **Battery** options (with Battery: `{"BatteryLevel": 80, "StatusLowBattery": 0}`).
-Output messages carry `msg.characteristic`, `msg.value` (the raw HomeKit value) and `msg.source = "homekit"`;
-what the flow sends in never comes back out. A payload of the wrong shape is a node error (Catch node).
+Every accessory node also has:
+
+- **Manufacturer** and **Model**, shown in the accessory's details in the Home app;
+- **Battery**, which adds a battery: send `{"BatteryLevel": 80, "StatusLowBattery": 0}`.
+
+Every one also takes a dict of its HomeKit characteristic names (`{"On": true}` on a switch). A payload of the
+wrong shape is a node error, for a Catch node.
+
+### HomeKit bridge
+
+![HomeKit bridge: not paired yet, with its code](docs/nodes/homekit-bridge.png)
+
+Shows Wirefly in the Home app as a bridge, with the accessories wired to it (see [Pair](#pair)). Its status
+gives the setup code until it is paired, then `paired — N accessories`. **Port** is `51826` (two bridges need two ports); **Setup
+code** is made up once, and kept, when empty; **Address** is the IPv4 address announced to the Home app, when the machine has several.
+
+### Switch
+
+![HomeKit switch: a holiday mode](docs/nodes/homekit-switch.png)
+
+A switch. In: `true` / `false` (also `on` / `off`, `1` / `0`). Out: `true` / `false` when it is switched in
+Home. For a mode the flow follows (holiday, guests), or anything the flow can turn on and off.
+
+### Outlet
+
+![HomeKit outlet: a coffee machine](docs/nodes/homekit-outlet.png)
+
+A power outlet: the same as the switch, shown as an outlet in Home.
+
+### Button
+
+![HomeKit button: a doorbell](docs/nodes/homekit-button.png)
+
+A button: each press runs the Home automations set for it. In: `"single"`, `"double"` or `"long"`. Set what
+each press does in the Home app (the accessory › Button settings).
+
+### Temperature
+
+![HomeKit temperature: a living room sensor](docs/nodes/homekit-temperature.png)
+
+A temperature sensor. In: the temperature in °C (−50 to 100).
+
+### Humidity
+
+![HomeKit humidity: a bathroom sensor](docs/nodes/homekit-humidity.png)
+
+A humidity sensor. In: the relative humidity in % (0 to 100).
+
+### Light level
+
+![HomeKit light level: a garden sensor](docs/nodes/homekit-light-level.png)
+
+A light sensor. In: the illuminance in lux.
+
+### Motion
+
+![HomeKit motion: a hall sensor](docs/nodes/homekit-motion.png)
+
+A motion sensor. In: `true` when it detects motion, `false` otherwise.
+
+### Occupancy
+
+![HomeKit occupancy: an office](docs/nodes/homekit-occupancy.png)
+
+An occupancy sensor. In: `true` when someone is there.
+
+### Contact
+
+![HomeKit contact: a front door](docs/nodes/homekit-contact.png)
+
+A door or window contact. In: `true` when closed, `false` when open.
+
+### Leak
+
+![HomeKit leak: under a washing machine](docs/nodes/homekit-leak.png)
+
+A water leak sensor. In: `true` when it detects a leak.
+
+### Smoke
+
+![HomeKit smoke: a kitchen alarm](docs/nodes/homekit-smoke.png)
+
+A smoke detector. In: `true` when it detects smoke.
+
+### Light
+
+![HomeKit light: a desk lamp with colour temperature](docs/nodes/homekit-light.png)
+
+A light. **Brightness**, **Colour temperature** and **Colour** choose what the Home app offers. In: `true` /
+`false`, or what changes: `{"on": true, "brightness": 40, "color_temperature": 300, "hue": 120,
+"saturation": 50}` (brightness %, colour temperature 140–500 mired, hue 0–360°, saturation %). Out: the one
+setting changed in Home, `{"brightness": 75}` or `{"on": true}`.
+
+### Window covering
+
+![HomeKit window covering: a bedroom shutter](docs/nodes/homekit-window-covering.png)
+
+A blind, shutter or curtain. In: where it is now, from 0 (closed) to 100 (open). Out: the position asked in
+Home. Move the covering, then send its new position back in.
+
+### Thermostat
+
+![HomeKit thermostat: the heating](docs/nodes/homekit-thermostat.png)
+
+A thermostat. In: the current temperature (°C), or what changes: `{"current": 19.5, "target": 21, "mode":
+"heat"}` (`mode`: `off`, `heat`, `cool` or `auto`). Out: what was changed in Home, `{"target": 22.5}` or
+`{"mode": "auto"}`.
+
+### Lock
+
+![HomeKit lock: a back door](docs/nodes/homekit-lock.png)
+
+A door lock. In: `true` when locked, `false` when unlocked. Out: what the Home app asks, `true` lock or
+`false` unlock. Send the new state back in once done.
+
+### Garage door
+
+![HomeKit garage door](docs/nodes/homekit-garage-door.png)
+
+A garage door. In: its state, `open`, `closed`, `opening`, `closing` or `stopped`. Out: what the Home app
+asks, `"open"` or `"closed"`.
+
+### Fan
+
+![HomeKit fan: a ceiling fan](docs/nodes/homekit-fan.png)
+
+A fan. In: `true` / `false`, or `{"on": true, "speed": 60}` (speed %). Out: `{"on": true}` or `{"speed": 30}`.
+
+### HomeKit accessory
+
+![HomeKit accessory: an air purifier](docs/nodes/homekit-accessory.png)
+
+Any HomeKit service, for what the other nodes do not cover: an air purifier, a valve, a security system…
+**Service** is its HomeKit name (`AirPurifier`, `Valve`, `SecuritySystem`, `Doorbell`); **Characteristics**
+adds optional ones, separated by commas. In and out: `{"<Characteristic>": value}`, such as
+`{"Active": 1, "RotationSpeed": 20}`.
 
 ## Example flows
 

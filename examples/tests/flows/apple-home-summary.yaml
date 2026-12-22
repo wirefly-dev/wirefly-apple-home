@@ -1,7 +1,7 @@
-id: summary
+id: apple-home-summary
 label: Summary
 nodes:
-- id: summary-about
+- id: apple-home-summary-about
   type: comment
   x: 0
   y: -90
@@ -9,24 +9,24 @@ nodes:
     name: Summary
     text: Every check reports here through the link channel `apple-home-tests-results`.
   wires: []
-- id: summary-in
+- id: apple-home-summary-in
   type: link-in
   x: 0
   y: 0
   config:
     name: results
     channel: apple-home-tests-results
-  wires: [[summary-count]]
-- id: summary-count
+  wires: [[apple-home-summary-count]]
+- id: apple-home-summary-count
   type: function
   x: 230
   y: 0
   config:
     name: count the results
     code:
-      $file: summary/summary-count.py
-  wires: [[summary-light, summary-text]]
-- id: summary-light
+      $file: apple-home-summary/apple-home-summary-count.py
+  wires: [[apple-home-summary-light, apple-home-summary-text]]
+- id: apple-home-summary-light
   type: ui-light
   x: 460
   y: 0
@@ -36,7 +36,7 @@ nodes:
     label: All tests
     property: ok
   wires: []
-- id: summary-text
+- id: apple-home-summary-text
   type: ui-text
   x: 460
   y: 90

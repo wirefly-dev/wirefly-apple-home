@@ -1,6 +1,6 @@
 name: apple-home-tests
 flows:
-- summary
+- apple-home-summary
 - bridge
 - acc
 - err
